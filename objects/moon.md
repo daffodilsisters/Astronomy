@@ -6,6 +6,7 @@ nights:
   - date: 2026-11-29
     sky: Vermont
     left:
+      drawing: 2026 C Moon.jpeg
       story: |
         The moon has craters on it from asteroids. People put flags on the moon
         so that people know that people have already been on the moon. You can
