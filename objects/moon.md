@@ -27,9 +27,13 @@ nights:
         can see part of the moon. The moon goes around and around the Earth.
         The moon is made out of rocks and rocket ships land on it.
     learned: |
-      The Moon doesn't make its own light. It shines because sunlight bounces
-      off it. That's why we see a half moon or a whole moon: we're seeing
-      different amounts of its sunny side as it travels around the Earth.
-      The footprints astronauts left are still there, because the Moon has no
-      wind or rain to wash them away.
+      The Moon is Earth's only natural satellite, a ball of rock about a quarter
+      as wide as Earth that circles us about once a month. It makes no light of
+      its own; it shines because sunlight bounces off it, and as it travels around
+      us we see more or less of its sunny side, from a thin crescent to a full moon.
+      Its craters come from asteroids and comets crashing into it, and with no air,
+      wind, or rain to wear them down, they last for billions of years, which is
+      also why astronauts' footprints are still there. It is drier than any desert
+      on Earth, but there is frozen water hiding in deep craters near its poles
+      where sunlight never reaches.
 ---
