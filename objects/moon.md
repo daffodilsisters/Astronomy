@@ -11,6 +11,9 @@ nights:
         The moon has craters on it from asteroids. People put flags on the moon
         so that people know that people have already been on the moon. You can
         see the moon at night, and it circles the earth.
+
+        The full moon makes stars harder to see because it spreads out too much light,
+        so we take most pictures when there isn't a full moon.
     right:
       drawing: 2026 M Moon.jpeg
       story: |
