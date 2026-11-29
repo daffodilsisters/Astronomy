@@ -5,13 +5,14 @@ Builds the Daffodil Sisters site into docs/ (GitHub Pages serves that folder).
     python build.py --samples  # include sample entries, for previewing the design
 
 Each object is one file in objects/, e.g. objects/moon.md -> daffodilsisters.com/moon/
-Its pictures live in docs/media/<slug>/ (uploaded straight there; the build never touches them).
+Its pictures live next to its page, in docs/<slug>/ (uploaded straight there; the build never deletes them).
 """
 
 import argparse
 import html
 import json
 import shutil
+from urllib.parse import quote
 from datetime import date
 from pathlib import Path
 
@@ -48,7 +49,7 @@ def fmt_date(d):
 
 
 def media(o, name):
-    return f"/media/{o['slug']}/{name}" if name else ""
+    return f"/{o['slug']}/{quote(name)}" if name else ""
 
 
 def page(title, body, extra_head=""):
@@ -170,12 +171,8 @@ def main():
     args = ap.parse_args()
 
     objs = load_objects(args.samples)
-    # clear the old build, but keep docs/media (the photos and drawings)
+    # pictures live inside docs/<slug>/, so only the generated pages are replaced
     OUT.mkdir(exist_ok=True)
-    for f in OUT.iterdir():
-        if f.name == "media":
-            continue
-        shutil.rmtree(f) if f.is_dir() else f.unlink()
 
     for f in (ROOT / "site").iterdir():
         shutil.copy(f, OUT / f.name)
@@ -186,7 +183,7 @@ def main():
     (OUT / "index.html").write_text(build_home(objs))
     for o in objs:
         d = OUT / o["slug"]
-        d.mkdir()
+        d.mkdir(exist_ok=True)
         (d / "index.html").write_text(build_object(o))
 
     print(f"Built {len(objs)} object page(s) into docs/")
