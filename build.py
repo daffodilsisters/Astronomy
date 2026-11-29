@@ -7,6 +7,7 @@ Builds the Daffodil Sisters site into docs/ (GitHub Pages serves that folder).
 Each object is one file in objects/, e.g. objects/moon.md -> daffodilsisters.com/moon/
 Its pictures live next to its page, in docs/<slug>/ (uploaded straight there; the build never deletes them).
 The landing-page panorama is docs/milkyway.jpg (NASA/Goddard SVS Deep Star Maps 2020, galactic).
+The text boxes under it come from home.md.
 """
 
 import argparse
@@ -76,6 +77,19 @@ def page(title, body, extra_head=""):
 </html>"""
 
 
+def about_html():
+    """home.md -> one box per '## ' heading, shown under the panorama."""
+    f = ROOT / "home.md"
+    if not f.exists():
+        return ""
+    boxes = []
+    for chunk in f.read_text().split("\n## ")[1:]:
+        title, _, body = chunk.partition("\n")
+        boxes.append(f'<div class="about-box"><h3>{html.escape(title.strip())}</h3>'
+                     f'{markdown.markdown(body.strip())}</div>')
+    return f'<section class="about">{"".join(boxes)}</section>'
+
+
 def build_home(objs):
     sky = [o for o in objs if not o.get("solar_system")]
     solar = [o for o in objs if o.get("solar_system")]
@@ -115,6 +129,7 @@ def build_home(objs):
   <div id="tip" class="tip" hidden></div>
 </section>
 <p class="credit">NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: <a href="https://gea.esac.esa.int/archive/documentation/GDR2/Miscellaneous/sec_credit_and_citation_instructions/">ESA/Gaia/DPAC</a>. Constellation figures based on those developed for the IAU by Alan MacRobert of Sky and Telescope magazine (Roger Sinnott and Rick Fienberg).</p>
+{about_html()}
 <section>
   <h2 class="section-title">Everything we've seen</h2>
   <div class="grid">{cards}</div>
