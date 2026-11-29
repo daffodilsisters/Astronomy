@@ -132,3 +132,13 @@ figure img { width: 100%; border-radius: 8px; }
 }
 .soon span { color: var(--muted); font: 0.75rem system-ui, sans-serif; }
 @media (max-width: 640px) { .about { grid-template-columns: 1fr; } }
+.capture {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 18px;
+  margin: 22px 0 0; padding: 16px 18px; border-top: 1px solid var(--line);
+}
+.capture dt {
+  color: var(--daffodil); font: 600 0.7rem system-ui, sans-serif;
+  text-transform: uppercase; letter-spacing: 0.1em;
+}
+.capture dd { margin: 3px 0 0; font: 0.92rem system-ui, sans-serif; }
+@media (min-width: 800px) { .capture { grid-template-columns: repeat(6, 1fr); } }

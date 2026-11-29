@@ -67,7 +67,7 @@ def page(title, body, extra_head=""):
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="/"><span class="flower">✿</span> The Daffodil Sisters</a>
+  <a class="brand" href="/"><span class="flower">✿</span> Daffodil Sisters</a>
 </header>
 <main>
 {body}
@@ -140,14 +140,34 @@ def build_home(objs):
 <script>window.SKY_DATA = {json.dumps(data)};</script>
 <script src="/sky.js"></script>
 """
-    return page("The Daffodil Sisters", body)
+    return page("Daffodil Sisters", body)
 
 
 def photo_block(o, n):
     if n.get("photo"):
         return f'<figure><img src="{media(o, n["photo"])}" alt="{html.escape(o["name"])}"></figure>'
-    where = f'<span>{html.escape(n["sky"])}</span>' if n.get("sky") else ""
+    loc = n.get("location") or n.get("sky")
+    where = f'<span>{html.escape(loc)}</span>' if loc else ""
     return f'<div class="pending"><span class="flower">✿</span><strong>Photo pending</strong>{where}</div>'
+
+
+BORTLE = {"Vermont": 3, "Maine": 2}   # our usual skies; a night can override with bortle:
+
+
+def capture_block(n):
+    """Short capture card under 'What we learned', only for nights with a telescope photo."""
+    if not n.get("photo"):
+        return ""
+    loc = n.get("location") or n.get("sky") or ""
+    bortle = n.get("bortle") or BORTLE.get(loc)
+    time = n.get("total_time", "")
+    if n.get("exposures"):
+        time = f"{time} ({n['exposures']})" if time else n["exposures"]
+    rows = [("Telescope", n.get("telescope")), ("Capture time", time), ("Location", loc),
+            ("Sky", f"Bortle {bortle}" if bortle else ""), ("Captured", fmt_date(n["date"])),
+            ("Photo", "Daffodil Sisters")]
+    cells = "".join(f'<div><dt>{k}</dt><dd>{html.escape(str(v))}</dd></div>' for k, v in rows if v)
+    return f'<dl class="capture">{cells}</dl>'
 
 
 def build_object(o):
@@ -159,7 +179,7 @@ def build_object(o):
             img = f'<img src="{media(o, s.get("drawing"))}" alt="Drawing">' if s.get("drawing") else ""
             return f'<div class="side {cls}">{img}<div class="story">{md(s.get("story"))}</div></div>'
 
-        facts = " · ".join(x for x in [n.get("sky"), n.get("exposure")] if x)
+        facts = n.get("location") or n.get("sky") or ""
         learned = (f'<div class="learned"><h3>What we learned</h3>{md(n["learned"])}</div>'
                    if n.get("learned") else "")
         nights.append(f"""
@@ -168,6 +188,7 @@ def build_object(o):
   {photo_block(o, n)}
   <div class="sides">{side(left, 'left')}{side(right, 'right')}</div>
   {learned}
+  {capture_block(n)}
 </section>""")
 
     body = f"""
@@ -178,7 +199,7 @@ def build_object(o):
   {''.join(nights)}
   <p class="back"><a href="/">← Back to the sky</a></p>
 </article>"""
-    return page(f"{o['name']} · The Daffodil Sisters", body)
+    return page(f"{o['name']} · Daffodil Sisters", body)
 
 
 def main():
