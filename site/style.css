@@ -31,7 +31,8 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
 .sky-wrap { position: relative; max-width: 860px; margin: 0 auto 50px; }
 #sky { width: 100%; height: auto; display: block; }
 .obj { cursor: pointer; }
-.obj:hover circle:nth-child(2) { fill: #fff; }
+.daff { transform-box: fill-box; transform-origin: center; transition: transform 0.2s; }
+.obj:hover .daff { transform: scale(1.35) rotate(15deg); }
 .tip {
   position: absolute; width: 190px; pointer-events: none;
   background: rgba(11, 20, 38, 0.95); border: 1px solid var(--daffodil);
@@ -75,7 +76,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
 .date { color: var(--muted); font: 0.85rem system-ui, sans-serif; margin: 0 0 14px; }
 figure { margin: 0 0 22px; }
 figure img { width: 100%; border-radius: 8px; }
-.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
 .side {
   background: var(--night-2); border: 1px solid var(--line);
   border-radius: 10px; padding: 14px;
@@ -102,3 +103,11 @@ figure img { width: 100%; border-radius: 8px; }
   .side { padding: 8px; font-size: 0.92rem; }
 }
 .empty { color: var(--muted); font-style: italic; }
+.pending {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  aspect-ratio: 16 / 7; margin: 0 0 22px; border-radius: 8px;
+  border: 1px dashed var(--line); background: rgba(19, 32, 58, 0.6); text-align: center;
+}
+.pending .flower { font-size: 2rem; opacity: 0.7; }
+.pending strong { font-weight: normal; font-size: 1.3rem; }
+.pending span:last-child { color: var(--muted); font: 0.85rem system-ui, sans-serif; }
