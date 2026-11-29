@@ -123,12 +123,25 @@
   data.deep.forEach(o => {
     const [x, y] = proj(o.ra, o.dec);
     const a = el("a", { href: `/${o.slug}/`, class: "obj" }, ours);
-    el("circle", { cx: x, cy: y, r: 16, fill: "#f5c842", filter: "url(#glow)", opacity: 0.7 }, a);
-    el("circle", { cx: x, cy: y, r: 6, fill: "#fbe48a", stroke: "#fff", "stroke-width": 1.5 }, a);
+    el("circle", { cx: x, cy: y, r: 18, fill: "#f5c842", filter: "url(#glow)", opacity: 0.55 }, a);
+    daffodil(a, x, y);
     el("circle", { cx: x, cy: y, r: 22, fill: "transparent" }, a);   // big tap target
     a.addEventListener("mouseenter", () => show(o, a));
     a.addEventListener("mouseleave", () => (tip.hidden = true));
   });
+
+  // A little daffodil: six pale petals around a ruffled golden trumpet
+  function daffodil(parent, x, y) {
+    const g = el("g", { transform: `translate(${x},${y})` }, parent);
+    const f = el("g", { class: "daff" }, g);
+    for (let i = 0; i < 6; i++) {
+      el("ellipse", { cx: 0, cy: -7, rx: 3.6, ry: 7, fill: "#fbe9a0",
+        stroke: "#e9c94f", "stroke-width": 0.6, transform: `rotate(${i * 60})` }, f);
+    }
+    el("circle", { r: 4.6, fill: "#f2a91d", stroke: "#c9780c", "stroke-width": 0.9,
+      "stroke-dasharray": "1.6 1" }, f);
+    el("circle", { r: 1.8, fill: "#d9840f" }, f);
+  }
 
   function show(o, a) {
     const box = a.getBoundingClientRect(), wrap = svg.parentNode.getBoundingClientRect();
