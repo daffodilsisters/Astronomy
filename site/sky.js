@@ -3,7 +3,7 @@
 (function () {
   const svg = document.getElementById("sky");
   const tip = document.getElementById("tip");
-  const data = window.SKY_DATA || { deep: [], solar: [] };
+  const data = window.SKY_DATA || { deep: [] };
   const NS = "http://www.w3.org/2000/svg";
   const W = 2000, H = 1000;
   const rad = Math.PI / 180;
@@ -70,12 +70,4 @@
     tip.style.top = Math.max(8, box.top - wrap.top - tip.offsetHeight / 2) + "px";
   }
 
-  // The Moon and planets: pictures in the lower-right corner, not plotted
-  const solar = document.getElementById("solar");
-  data.solar.forEach(o => {
-    const a = document.createElement("a");
-    a.href = `/${o.slug}/`;
-    a.innerHTML = `<img src="${o.img}" alt="${o.name}"><span>${o.name}</span>`;
-    solar.appendChild(a);
-  });
 })();

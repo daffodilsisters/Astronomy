@@ -91,8 +91,8 @@ def about_html():
 
 
 def build_home(objs):
+    # the Moon and planets move around, so they get a page and a card but no daffodil
     sky = [o for o in objs if not o.get("solar_system")]
-    solar = [o for o in objs if o.get("solar_system")]
 
     def thumb(o):
         # newest telescope photo; before there is one, fall back to a drawing
@@ -111,27 +111,30 @@ def build_home(objs):
              "kind": o.get("kind", ""), "img": thumb(o), "nights": len(o["nights"])}
             for o in sky
         ],
-        "solar": [{"name": o["name"], "slug": o["slug"], "img": thumb(o)} for o in solar],
     }
+
+    # newest entries first; the landing page shows the five most recent
+    def latest(o):
+        return max((str(n["date"]) for n in o["nights"]), default="")
+    recent = sorted(objs, key=latest, reverse=True)[:5]
 
     cards = "\n".join(
         f"""<a class="card" href="/{o['slug']}/">
   <img src="{thumb(o)}" alt="{html.escape(o['name'])}" loading="lazy">
   <div class="card-text"><h3>{html.escape(o['name'])}</h3>
   <p>{html.escape(o.get('kind', ''))} · {len(o['nights'])} night{'s' if len(o['nights']) != 1 else ''}</p></div>
-</a>""" for o in objs
+</a>""" for o in recent
     ) or '<p class="empty">Our first night under the stars is coming soon.</p>'
 
     body = f"""
 <section class="sky-wrap">
   <svg id="sky" viewBox="0 0 2000 1000" role="img" aria-label="The Milky Way, with a daffodil on everything we've found"></svg>
-  <div id="solar" class="solar"></div>
   <div id="tip" class="tip" hidden></div>
 </section>
 <p class="credit">NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: <a href="https://gea.esac.esa.int/archive/documentation/GDR2/Miscellaneous/sec_credit_and_citation_instructions/">ESA/Gaia/DPAC</a>. Constellation figures based on those developed for the IAU by Alan MacRobert of Sky and Telescope magazine (Roger Sinnott and Rick Fienberg).</p>
 {about_html()}
 <section>
-  <h2 class="section-title">Everything we've seen</h2>
+  <h2 class="section-title">Most recent</h2>
   <div class="grid">{cards}</div>
 </section>
 <script>window.SKY_DATA = {json.dumps(data)};</script>
