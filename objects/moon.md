@@ -11,7 +11,7 @@ nights:
         so that people know that people have already been on the moon. You can
         see the moon at night, and it circles the earth.
     right:
-      drawing: 2026-11-29-right.jpg
+      drawing: 2026 M Moon.jpeg
       story: |
         I think the moon spins. The moon has dents and the moon it has stars
         around it. It is shiny. People put flags in microscopes on the moon.
