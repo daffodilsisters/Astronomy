@@ -5,7 +5,7 @@ Builds the Daffodil Sisters site into docs/ (GitHub Pages serves that folder).
     python build.py --samples  # include sample entries, for previewing the design
 
 Each object is one file in objects/, e.g. objects/moon.md -> daffodilsisters.com/moon/
-Its pictures live in media/<slug>/.
+Its pictures live in docs/media/<slug>/ (uploaded straight there; the build never touches them).
 """
 
 import argparse
@@ -79,8 +79,15 @@ def build_home(objs):
     solar = [o for o in objs if o.get("solar_system")]
 
     def thumb(o):
-        n = o["nights"][0] if o["nights"] else {}
-        return media(o, n.get("photo"))
+        # newest telescope photo; before there is one, fall back to a drawing
+        for n in o["nights"]:
+            if n.get("photo"):
+                return media(o, n["photo"])
+        for n in o["nights"]:
+            for side in ("left", "right"):
+                if (n.get(side) or {}).get("drawing"):
+                    return media(o, n[side]["drawing"])
+        return ""
 
     data = {
         "deep": [
@@ -119,6 +126,13 @@ def build_home(objs):
     return page("The Daffodil Sisters", body)
 
 
+def photo_block(o, n):
+    if n.get("photo"):
+        return f'<figure><img src="{media(o, n["photo"])}" alt="{html.escape(o["name"])}"></figure>'
+    where = f'<span>{html.escape(n["sky"])}</span>' if n.get("sky") else ""
+    return f'<div class="pending"><span class="flower">✿</span><strong>Photo pending</strong>{where}</div>'
+
+
 def build_object(o):
     nights = []
     for n in o["nights"]:
@@ -134,7 +148,7 @@ def build_object(o):
         nights.append(f"""
 <section class="night">
   <p class="date">{fmt_date(n['date'])}{' · ' + html.escape(facts) if facts else ''}</p>
-  {f'<figure><img src="{media(o, n["photo"])}" alt="{html.escape(o["name"])}"></figure>' if n.get('photo') else ''}
+  {photo_block(o, n)}
   <div class="sides">{side(left, 'left')}{side(right, 'right')}</div>
   {learned}
 </section>""")
@@ -156,9 +170,12 @@ def main():
     args = ap.parse_args()
 
     objs = load_objects(args.samples)
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir()
+    # clear the old build, but keep docs/media (the photos and drawings)
+    OUT.mkdir(exist_ok=True)
+    for f in OUT.iterdir():
+        if f.name == "media":
+            continue
+        shutil.rmtree(f) if f.is_dir() else f.unlink()
 
     for f in (ROOT / "site").iterdir():
         shutil.copy(f, OUT / f.name)
@@ -171,9 +188,6 @@ def main():
         d = OUT / o["slug"]
         d.mkdir()
         (d / "index.html").write_text(build_object(o))
-        src = ROOT / "media" / o["slug"]
-        if src.exists():
-            shutil.copytree(src, OUT / "media" / o["slug"])
 
     print(f"Built {len(objs)} object page(s) into docs/")
 

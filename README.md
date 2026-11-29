@@ -7,7 +7,7 @@ Named for their great-grandma's favorite flower. Family and friends only: search
 
 - `objects/` — one file per thing in the sky. `objects/moon.md` becomes `daffodilsisters.com/moon/`.
   Every night spent on that object is added to the same file, newest shown first.
-- `media/<object>/` — that object's photos and drawings.
+- `docs/media/<object>/` — that object's photos and drawings, uploaded straight there.
 - `site/` — the look of the site and the sky chart (`style.css`, `sky.js`).
 - `build.py` — turns the above into the finished website in `docs/`, which GitHub Pages serves.
 - `pipeline/` — turns a Seestar stack into a finished photo.
@@ -26,7 +26,7 @@ Raw telescope files never go in this repo. They stay on a local or cloud drive.
 ## Adding a night
 
 1. Process the stack:
-   `python pipeline/process.py /path/to/Stacked.fit media/m42-orion-nebula/2026-12-14.jpg`
+   `python pipeline/process.py /path/to/Stacked.fit docs/media/m42-orion-nebula/2026-12-14.jpg`
 2. Put the drawings in the same folder (`2026-12-14-left.jpg`, `2026-12-14-right.jpg`).
 3. Add the night to the object's file (or create the file for a new object):
 
