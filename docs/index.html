@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Daffodil Sisters</title>
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/"><span class="flower">✿</span> The Daffodil Sisters</a>
+</header>
+<main>
+
+<section class="intro">
+  <h1>Our night sky</h1>
+  <p>Every dot is something we found with our telescope. Tap one to see it.</p>
+</section>
+<section class="sky-wrap">
+  <svg id="sky" viewBox="0 0 1000 1000" role="img" aria-label="Sky chart of everything we've photographed"></svg>
+  <div id="solar" class="solar"></div>
+  <div id="tip" class="tip" hidden></div>
+</section>
+<section>
+  <h2 class="section-title">Everything we've seen</h2>
+  <div class="grid"><p class="empty">Our first night under the stars is coming soon.</p></div>
+</section>
+<script>window.SKY_DATA = {"deep": [], "solar": []};</script>
+<script src="/sky.js"></script>
+
+</main>
+<footer class="site-footer">Photographed under dark Vermont and Maine skies.</footer>
+</body>
+</html>

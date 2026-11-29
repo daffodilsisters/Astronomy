@@ -1,0 +1,182 @@
+"""
+Builds the Daffodil Sisters site into docs/ (GitHub Pages serves that folder).
+
+    python build.py            # real entries only
+    python build.py --samples  # include sample entries, for previewing the design
+
+Each object is one file in objects/, e.g. objects/moon.md -> daffodilsisters.com/moon/
+Its pictures live in media/<slug>/.
+"""
+
+import argparse
+import html
+import json
+import shutil
+from datetime import date
+from pathlib import Path
+
+import markdown
+import yaml
+
+ROOT = Path(__file__).parent
+OUT = ROOT / "docs"
+DOMAIN = "daffodilsisters.com"
+
+
+def load_objects(include_samples):
+    objs = []
+    for f in sorted((ROOT / "objects").glob("*.md")):
+        text = f.read_text()
+        _, front, body = text.split("---", 2)
+        o = yaml.safe_load(front)
+        if o.get("sample") and not include_samples:
+            continue
+        o["slug"] = f.stem
+        o["intro_html"] = markdown.markdown(body.strip())
+        o["nights"] = sorted(o.get("nights", []), key=lambda n: str(n["date"]), reverse=True)
+        objs.append(o)
+    return objs
+
+
+def md(s):
+    return markdown.markdown(s or "")
+
+
+def fmt_date(d):
+    d = d if isinstance(d, date) else date.fromisoformat(str(d))
+    return d.strftime("%B %-d, %Y").replace(" 0", " ")
+
+
+def media(o, name):
+    return f"/media/{o['slug']}/{name}" if name else ""
+
+
+def page(title, body, extra_head=""):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{html.escape(title)}</title>
+<link rel="stylesheet" href="/style.css">
+{extra_head}
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/"><span class="flower">✿</span> The Daffodil Sisters</a>
+</header>
+<main>
+{body}
+</main>
+<footer class="site-footer">Photographed under dark Vermont and Maine skies.</footer>
+</body>
+</html>"""
+
+
+def build_home(objs):
+    sky = [o for o in objs if not o.get("solar_system")]
+    solar = [o for o in objs if o.get("solar_system")]
+
+    def thumb(o):
+        n = o["nights"][0] if o["nights"] else {}
+        return media(o, n.get("photo"))
+
+    data = {
+        "deep": [
+            {"name": o["name"], "slug": o["slug"], "ra": o["ra"], "dec": o["dec"],
+             "kind": o.get("kind", ""), "img": thumb(o), "nights": len(o["nights"])}
+            for o in sky
+        ],
+        "solar": [{"name": o["name"], "slug": o["slug"], "img": thumb(o)} for o in solar],
+    }
+
+    cards = "\n".join(
+        f"""<a class="card" href="/{o['slug']}/">
+  <img src="{thumb(o)}" alt="{html.escape(o['name'])}" loading="lazy">
+  <div class="card-text"><h3>{html.escape(o['name'])}</h3>
+  <p>{html.escape(o.get('kind', ''))} · {len(o['nights'])} night{'s' if len(o['nights']) != 1 else ''}</p></div>
+</a>""" for o in objs
+    ) or '<p class="empty">Our first night under the stars is coming soon.</p>'
+
+    body = f"""
+<section class="intro">
+  <h1>Our night sky</h1>
+  <p>Every dot is something we found with our telescope. Tap one to see it.</p>
+</section>
+<section class="sky-wrap">
+  <svg id="sky" viewBox="0 0 1000 1000" role="img" aria-label="Sky chart of everything we've photographed"></svg>
+  <div id="solar" class="solar"></div>
+  <div id="tip" class="tip" hidden></div>
+</section>
+<section>
+  <h2 class="section-title">Everything we've seen</h2>
+  <div class="grid">{cards}</div>
+</section>
+<script>window.SKY_DATA = {json.dumps(data)};</script>
+<script src="/sky.js"></script>
+"""
+    return page("The Daffodil Sisters", body)
+
+
+def build_object(o):
+    nights = []
+    for n in o["nights"]:
+        left, right = n.get("left") or {}, n.get("right") or {}
+
+        def side(s, cls):
+            img = f'<img src="{media(o, s.get("drawing"))}" alt="Drawing">' if s.get("drawing") else ""
+            return f'<div class="side {cls}">{img}<div class="story">{md(s.get("story"))}</div></div>'
+
+        facts = " · ".join(x for x in [n.get("sky"), n.get("exposure")] if x)
+        learned = (f'<div class="learned"><h3>What we learned</h3>{md(n["learned"])}</div>'
+                   if n.get("learned") else "")
+        nights.append(f"""
+<section class="night">
+  <p class="date">{fmt_date(n['date'])}{' · ' + html.escape(facts) if facts else ''}</p>
+  {f'<figure><img src="{media(o, n["photo"])}" alt="{html.escape(o["name"])}"></figure>' if n.get('photo') else ''}
+  <div class="sides">{side(left, 'left')}{side(right, 'right')}</div>
+  {learned}
+</section>""")
+
+    body = f"""
+<article class="object">
+  <p class="kind">{html.escape(o.get('kind', ''))}</p>
+  <h1>{html.escape(o['name'])}</h1>
+  <div class="intro-text">{o['intro_html']}</div>
+  {''.join(nights)}
+  <p class="back"><a href="/">← Back to the sky</a></p>
+</article>"""
+    return page(f"{o['name']} · The Daffodil Sisters", body)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--samples", action="store_true")
+    args = ap.parse_args()
+
+    objs = load_objects(args.samples)
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+
+    for f in (ROOT / "site").iterdir():
+        shutil.copy(f, OUT / f.name)
+    (OUT / "CNAME").write_text(DOMAIN + "\n")
+    (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
+    (OUT / ".nojekyll").write_text("")
+
+    (OUT / "index.html").write_text(build_home(objs))
+    for o in objs:
+        d = OUT / o["slug"]
+        d.mkdir()
+        (d / "index.html").write_text(build_object(o))
+        src = ROOT / "media" / o["slug"]
+        if src.exists():
+            shutil.copytree(src, OUT / "media" / o["slug"])
+
+    print(f"Built {len(objs)} object page(s) into docs/")
+
+
+if __name__ == "__main__":
+    main()

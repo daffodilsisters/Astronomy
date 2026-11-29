@@ -1,0 +1,18 @@
+# Raw telescope data stays off GitHub (too big). Keep it on a local or cloud drive.
+raw/
+*.fit
+*.fits
+*.fts
+*.mp4
+*.avi
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# OS
+.DS_Store
+
+# Design samples (kept locally, not published)
+samples/

@@ -1,0 +1,7 @@
+numpy
+scipy
+astropy
+scikit-image
+pillow
+pyyaml
+markdown
