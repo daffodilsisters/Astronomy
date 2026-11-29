@@ -4,7 +4,7 @@ kind: Our Moon
 solar_system: true
 nights:
   - date: 2026-11-29
-    sky: Vermont
+    location: Vermont
     left:
       drawing: 2026 C Moon.jpeg
       story: |
