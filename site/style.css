@@ -28,7 +28,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
 .intro p { color: var(--muted); margin: 0; }
 
 /* Sky chart */
-.sky-wrap { position: relative; max-width: 860px; margin: 0 auto 50px; }
+.sky-wrap { position: relative; margin: 10px auto 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #000; }
 #sky { width: 100%; height: auto; display: block; }
 .obj { cursor: pointer; }
 .daff { transform-box: fill-box; transform-origin: center; transition: transform 0.2s; }
@@ -41,14 +41,14 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
 .tip img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; margin-bottom: 6px; }
 .tip strong { display: block; color: var(--petal); }
 .tip span { color: var(--muted); }
-.solar { position: absolute; right: 0; bottom: 0; display: flex; gap: 12px; }
+.solar { position: absolute; right: 16px; bottom: 14px; display: flex; gap: 12px; }
 .solar a { text-decoration: none; text-align: center; font: 0.8rem system-ui, sans-serif; }
 .solar img {
   width: 104px; height: 104px; object-fit: cover; border-radius: 50%;
   border: 2px solid var(--line); transition: border-color 0.2s;
 }
 .solar a:hover img { border-color: var(--daffodil); }
-.solar span { display: block; margin-top: 4px; }
+.solar span { display: block; margin-top: 4px; text-shadow: 0 1px 3px #000; }
 
 /* Cards */
 .section-title { font-weight: normal; font-size: 1.5rem; margin: 0 0 18px; }
@@ -97,8 +97,9 @@ figure img { width: 100%; border-radius: 8px; }
 }
 
 @media (max-width: 640px) {
-  .solar { position: static; justify-content: flex-end; margin-top: 10px; }
-  .solar img { width: 80px; height: 80px; }
+  .solar { right: 8px; bottom: 6px; }
+  .solar img { width: 54px; height: 54px; }
+  .solar span { font-size: 0.7rem; }
   .sides { grid-template-columns: 1fr 1fr; gap: 10px; }
   .side { padding: 8px; font-size: 0.92rem; }
 }
@@ -111,3 +112,8 @@ figure img { width: 100%; border-radius: 8px; }
 .pending .flower { font-size: 2rem; opacity: 0.7; }
 .pending strong { font-weight: normal; font-size: 1.3rem; }
 .pending span:last-child { color: var(--muted); font: 0.85rem system-ui, sans-serif; }
+.credit {
+  color: var(--muted); font: 0.72rem/1.5 system-ui, sans-serif;
+  margin: 8px 2px 46px;
+}
+.credit a { color: var(--muted); }

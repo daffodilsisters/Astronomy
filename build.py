@@ -6,6 +6,7 @@ Builds the Daffodil Sisters site into docs/ (GitHub Pages serves that folder).
 
 Each object is one file in objects/, e.g. objects/moon.md -> daffodilsisters.com/moon/
 Its pictures live next to its page, in docs/<slug>/ (uploaded straight there; the build never deletes them).
+The landing-page panorama is docs/milkyway.jpg (NASA/Goddard SVS Deep Star Maps 2020, galactic).
 """
 
 import argparse
@@ -108,15 +109,12 @@ def build_home(objs):
     ) or '<p class="empty">Our first night under the stars is coming soon.</p>'
 
     body = f"""
-<section class="intro">
-  <h1>Our night sky</h1>
-  <p>Every dot is something we found with our telescope. Tap one to see it.</p>
-</section>
 <section class="sky-wrap">
-  <svg id="sky" viewBox="0 0 1000 1000" role="img" aria-label="Sky chart of everything we've photographed"></svg>
+  <svg id="sky" viewBox="0 0 2000 1000" role="img" aria-label="The Milky Way, with a daffodil on everything we've found"></svg>
   <div id="solar" class="solar"></div>
   <div id="tip" class="tip" hidden></div>
 </section>
+<p class="credit">NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: <a href="https://gea.esac.esa.int/archive/documentation/GDR2/Miscellaneous/sec_credit_and_citation_instructions/">ESA/Gaia/DPAC</a>. Constellation figures based on those developed for the IAU by Alan MacRobert of Sky and Telescope magazine (Roger Sinnott and Rick Fienberg).</p>
 <section>
   <h2 class="section-title">Everything we've seen</h2>
   <div class="grid">{cards}</div>
