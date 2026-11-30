@@ -89,7 +89,7 @@ def about_html():
         boxes.append(f'<div class="about-box"><h3>{html.escape(title.strip())}</h3>'
                      f'{markdown.markdown(body.strip())}</div>')
     if (ROOT / "basics.md").exists():
-        boxes.append('<a class="about-box basics-link" href="/basics/"><h3>Astronomy Basics</h3></a>')
+        boxes.append('<a class="about-box basics-link" href="/basics/"><h3>Astronomy Basics <span class="arrow">→</span></h3></a>')
     return f'<section class="about">{"".join(boxes)}</section>'
 
 
@@ -115,7 +115,7 @@ def build_basics(objs):
         items = ", ".join(f'<a href="/{o["slug"]}/">{html.escape(o["name"])}</a>' for o in shot)
         return f'<span class="shot">We\'ve photographed: {items}</span>'
 
-    body_html = markdown.markdown(re.sub(r"\s*\[\[([a-z-]+)\]\]", lambda m: " " + links(m), text))
+    body_html = markdown.markdown(extensions=["md_in_html"], text=re.sub(r"\s*\[\[([a-z-]+)\]\]", lambda m: " " + links(m), text))
     body = f"""
 <article class="object basics">
   {body_html}

@@ -144,12 +144,26 @@ figure img { width: 100%; border-radius: 8px; }
 @media (min-width: 800px) { .capture { grid-template-columns: repeat(6, 1fr); } }
 
 /* Astronomy Basics: wide, short box on the home page, and the page itself */
-.basics-link { grid-column: 1 / -1; display: block; text-decoration: none; color: var(--petal); padding: 14px 20px; transition: border-color 0.2s; }
+.basics-link {
+  grid-column: 1 / -1; display: block; text-align: center; padding: 14px 20px;
+  transition: border-color 0.2s;
+}
+.basics-link, .basics-link:hover, .basics-link * { text-decoration: none; }
 .basics-link:hover { border-color: var(--daffodil); }
-.basics-link h3 { margin: 0 0 2px; }
-
+.basics-link h3 { margin: 0; color: #fff; }
+.basics-link .arrow { color: var(--daffodil); margin-left: 6px; }
+.basics { color: #fff; }
 .basics h1 { font-size: 2.4rem; font-weight: normal; margin: 0 0 18px; }
 .basics h2 { font-weight: normal; color: var(--daffodil); margin: 40px 0 12px; }
 .basics strong { color: var(--daffodil); font-weight: normal; }
 .basics li { margin-bottom: 0.5em; }
-.basics .shot { display: block; font: 0.85rem system-ui, sans-serif; color: var(--muted); margin-top: 2px; }
+.basics .shot { display: block; font: 0.85rem system-ui, sans-serif; color: #c9d1e0; margin-top: 2px; }
+.b-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.b-row .b-box { margin-bottom: 0; }
+.b-box {
+  background: var(--night-2); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px 20px; margin-bottom: 20px;
+}
+.b-box > p:first-child { margin-top: 0; }
+.b-box > :last-child { margin-bottom: 0; }
+@media (max-width: 640px) { .b-row { grid-template-columns: 1fr; } }
