@@ -11,6 +11,7 @@ The text boxes under it come from home.md.
 """
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -55,6 +56,11 @@ def media(o, name):
     return f"/{o['slug']}/{quote(name)}" if name else ""
 
 
+def asset_version(name):
+    """Short fingerprint of a site/ file, so browsers fetch the new copy as soon as it changes."""
+    return hashlib.sha1((ROOT / "site" / name).read_bytes()).hexdigest()[:8]
+
+
 def page(title, body, extra_head=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -63,7 +69,7 @@ def page(title, body, extra_head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>{html.escape(title)}</title>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={asset_version('style.css')}">
 {extra_head}
 </head>
 <body>
@@ -172,7 +178,7 @@ def build_home(objs):
   <div class="grid">{cards}</div>
 </section>
 <script>window.SKY_DATA = {json.dumps(data)};</script>
-<script src="/sky.js"></script>
+<script src="/sky.js?v={asset_version('sky.js')}"></script>
 """
     return page("Daffodil Sisters", body)
 
