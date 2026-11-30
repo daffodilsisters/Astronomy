@@ -19,6 +19,7 @@ notes.txt (every part optional):
 
     Object: The Orion Nebula      # else the folder name after the date, else the FITS OBJECT
     Kind: Nebula
+    Type: emission nebula         # links it from the Astronomy Basics page (see basics.md for the list)
     Location: Vermont             # default Vermont
     RA: 5.59                      # only if it can't be found automatically
     Dec: -5.39
@@ -260,6 +261,10 @@ def main():
         if not pos:
             sys.exit(f"Couldn't find where {name} is in the sky. Add 'RA:' (hours) and 'Dec:' (degrees) to notes.txt.")
         header["ra"], header["dec"] = pos
+    if meta.get("type"):   # links the object from the Astronomy Basics page, e.g. "Type: emission nebula"
+        header["type"] = re.sub(r"[\s_]+", "-", meta["type"].strip().lower())
+        if not header["kind"]:
+            header["kind"] = header["type"].replace("-", " ").capitalize()
     if not header["kind"]:
         header.pop("kind")
 

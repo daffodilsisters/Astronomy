@@ -142,3 +142,14 @@ figure img { width: 100%; border-radius: 8px; }
 }
 .capture dd { margin: 3px 0 0; font: 0.92rem system-ui, sans-serif; }
 @media (min-width: 800px) { .capture { grid-template-columns: repeat(6, 1fr); } }
+
+/* Astronomy Basics: wide, short box on the home page, and the page itself */
+.basics-link { grid-column: 1 / -1; display: block; text-decoration: none; color: var(--petal); padding: 14px 20px; transition: border-color 0.2s; }
+.basics-link:hover { border-color: var(--daffodil); }
+.basics-link h3 { margin: 0 0 2px; }
+
+.basics h1 { font-size: 2.4rem; font-weight: normal; margin: 0 0 18px; }
+.basics h2 { font-weight: normal; color: var(--daffodil); margin: 40px 0 12px; }
+.basics strong { color: var(--daffodil); font-weight: normal; }
+.basics li { margin-bottom: 0.5em; }
+.basics .shot { display: block; font: 0.85rem system-ui, sans-serif; color: var(--muted); margin-top: 2px; }

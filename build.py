@@ -13,6 +13,7 @@ The text boxes under it come from home.md.
 import argparse
 import html
 import json
+import re
 import shutil
 from urllib.parse import quote
 from datetime import date
@@ -87,7 +88,40 @@ def about_html():
         title, _, body = chunk.partition("\n")
         boxes.append(f'<div class="about-box"><h3>{html.escape(title.strip())}</h3>'
                      f'{markdown.markdown(body.strip())}</div>')
+    if (ROOT / "basics.md").exists():
+        boxes.append('<a class="about-box basics-link" href="/basics/"><h3>Astronomy Basics</h3></a>')
     return f'<section class="about">{"".join(boxes)}</section>'
+
+
+TYPES = {   # the tags basics.md can use, and the "type:" values an objects/ file can have
+    "star", "planet",
+    "emission-nebula", "reflection-nebula", "dark-nebula", "planetary-nebula", "supernova-remnant",
+    "spiral-galaxy", "elliptical-galaxy", "lenticular-galaxy", "irregular-galaxy",
+    "open-cluster", "globular-cluster", "embedded-cluster", "super-star-cluster",
+}
+
+
+def build_basics(objs):
+    """basics.md -> /basics/. Each [[type]] tag becomes links to what we've published of that type."""
+    f = ROOT / "basics.md"
+    if not f.exists():
+        return None
+    text = re.sub(r"<!--.*?-->", "", f.read_text(), flags=re.S)
+
+    def links(m):
+        shot = [o for o in objs if str(o.get("type", "")).strip().lower() == m.group(1)]
+        if not shot:
+            return ""
+        items = ", ".join(f'<a href="/{o["slug"]}/">{html.escape(o["name"])}</a>' for o in shot)
+        return f'<span class="shot">We\'ve photographed: {items}</span>'
+
+    body_html = markdown.markdown(re.sub(r"\s*\[\[([a-z-]+)\]\]", lambda m: " " + links(m), text))
+    body = f"""
+<article class="object basics">
+  {body_html}
+  <p class="back"><a href="/">← Back to the sky</a></p>
+</article>"""
+    return page("Astronomy Basics · Daffodil Sisters", body)
 
 
 def build_home(objs):
@@ -218,7 +252,14 @@ def main():
     (OUT / ".nojekyll").write_text("")
 
     (OUT / "index.html").write_text(build_home(objs))
+    basics = build_basics(objs)
+    if basics:
+        (OUT / "basics").mkdir(exist_ok=True)
+        (OUT / "basics" / "index.html").write_text(basics)
     for o in objs:
+        bad = o.get("type") and str(o["type"]).strip().lower() not in TYPES
+        if bad:
+            print(f"  note: objects/{o['slug']}.md has type '{o['type']}', which basics.md doesn't know")
         d = OUT / o["slug"]
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(build_object(o))

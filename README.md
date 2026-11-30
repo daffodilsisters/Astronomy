@@ -9,6 +9,8 @@ Named for their great-grandma's favorite flower. Family and friends only: search
   Every night spent on that object is added to the same file, newest shown first.
 - `docs/<object>/` — that object's page plus its photos and drawings. Upload pictures straight into it on GitHub.
 - `home.md` — the text boxes under the Milky Way on the landing page.
+- `basics.md` — the Astronomy Basics page. A tag like `[[emission-nebula]]` lists links to every object
+  whose file says `type: emission-nebula` (in `notes.txt`: `Type: emission nebula`). The tags are listed in `basics.md`.
 - `site/` — the look of the site and the sky chart (`style.css`, `sky.js`).
 - `build.py` — turns the above into the finished website in `docs/`, which GitHub Pages serves.
 - `pipeline/` — turns a Seestar stack into a finished photo.
