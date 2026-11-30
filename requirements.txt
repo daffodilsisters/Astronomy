@@ -5,3 +5,4 @@ scikit-image
 pillow
 pyyaml
 markdown
+pillow-heif
