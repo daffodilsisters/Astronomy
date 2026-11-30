@@ -24,7 +24,38 @@ Raw telescope files never go in this repo. They stay on a local or cloud drive.
 - The Moon and planets use `solar_system: true`: they get a page and a card, but no daffodil on the sky.
   Everything else needs `ra` (hours) and `dec` (degrees) so it lands in the right spot.
 
-## Adding a night
+## Adding a night (the easy way)
+
+Make one folder for the night, named with the date and the object:
+
+```
+2026-12-14 Orion Nebula/
+    Stacked_....fit     the Seestar stack (or photo.jpg if it's already processed)
+    left.heic           older sister's drawing: a phone photo is fine, any name starting with "left"
+    right.heic          younger sister's drawing, any name starting with "right"
+    notes.txt           optional: "Kind: Nebula", then sections "Left:", "Right:", "Learned:"
+```
+
+Then run:
+
+```
+python pipeline/publish.py "/path/to/2026-12-14 Orion Nebula" --push --archive /path/to/raw-drive
+```
+
+It finds where the object is in the sky, processes the stack, cleans the drawings, writes the
+entry in `objects/`, builds the site and pushes it. `--archive` moves the folder (raws included)
+off the computer afterwards. Run it again on the same folder to add drawings or stories later.
+Add `--dry-run` to see what it would do first.
+
+**Every picture loses its hidden metadata (GPS location included) before it reaches the repo.**
+As a safety net, the GitHub build also runs `pipeline/strip_metadata.py` on every picture.
+But a picture uploaded straight on github.com is in the history from the moment of upload, so
+phone photos should always go through `publish.py`.
+
+GitHub rebuilds the site by itself on every push (`.github/workflows/build.yml`), so after
+editing an entry on github.com there is nothing else to run.
+
+## Adding a night by hand
 
 1. Process the stack:
    `python pipeline/process.py /path/to/Stacked.fit docs/m42-orion-nebula/2026-12-14.jpg`
@@ -59,7 +90,8 @@ nights:
 
 4. Run `python build.py`, then commit and push. The site updates in about a minute.
 
-Upload shortcut: `github.com/daffodilsisters/Astronomy/upload/main/docs/<object>`
+Upload shortcut (pictures from a computer that are already clean; phone photos go through `publish.py`):
+`github.com/daffodilsisters/Astronomy/upload/main/docs/<object>`
 
 ## Setup
 

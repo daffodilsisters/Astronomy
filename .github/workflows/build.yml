@@ -1,0 +1,38 @@
+# Rebuilds the site whenever an entry, picture or the design changes, so nobody has to
+# run build.py by hand. Works for pushes from the computer and for edits/uploads made
+# on github.com. Before building, it strips hidden metadata (GPS included) from every
+# picture as a safety net. The result is committed back; GitHub Pages serves docs/ as today.
+name: Build site
+
+on:
+  push:
+    branches: [main]
+    paths: ["objects/**", "home.md", "site/**", "build.py", "docs/**", "pipeline/**", "*.jpg", "*.jpeg", "*.png", "*.heic"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml markdown pillow pillow-heif
+      - name: Strip GPS and other hidden metadata from pictures
+        run: python pipeline/strip_metadata.py
+      - run: python build.py
+      - name: Commit the cleaned pictures and rebuilt pages if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A docs objects
+          git add -u
+          git diff --cached --quiet || (git commit -m "Rebuild site" && git push)
