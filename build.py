@@ -271,15 +271,15 @@ def build_home(objs):
         f'<span class="leg-flower">✿</span><span class="leg-name">{html.escape(c["title"])}</span>'
         f'<span class="leg-count">{sum(1 for o in objs if category_of(o, cats) == c["slug"])}</span></a>'
         for c in cats)
-    legend_html = (f'<section class="legend"><p class="legend-title">Legend · hover to highlight, tap to see them all</p>'
+    legend_html = (f'<section class="legend"><p class="legend-title">Legend</p>'
                    f'{legend}</section>') if legend else ""
 
     body = f"""
 <section class="sky-wrap">
   <svg id="sky" viewBox="0 0 2000 1000" role="img" aria-label="The Milky Way, with a daffodil on everything we've found"></svg>
 </section>
-<p class="credit">NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: <a href="https://gea.esac.esa.int/archive/documentation/GDR2/Miscellaneous/sec_credit_and_citation_instructions/">ESA/Gaia/DPAC</a>. Constellation figures based on those developed for the IAU by Alan MacRobert of Sky and Telescope magazine (Roger Sinnott and Rick Fienberg).</p>
 {legend_html}
+<p class="credit">NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: <a href="https://gea.esac.esa.int/archive/documentation/GDR2/Miscellaneous/sec_credit_and_citation_instructions/">ESA/Gaia/DPAC</a>. Constellation figures based on those developed for the IAU by Alan MacRobert of Sky and Telescope magazine (Roger Sinnott and Rick Fienberg).</p>
 {about_html()}
 <section>
   <h2 class="section-title">Most recent</h2>

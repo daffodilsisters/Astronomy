@@ -178,22 +178,22 @@ figure img { width: 100%; border-radius: 8px; }
 .obj { transition: opacity 0.25s; }
 #sky.filtering .obj:not(.hi) { opacity: 0.12; }
 .legend {
-  margin: 0 0 40px; padding: 18px 22px 10px; border: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px;
+  margin: 8px 0 0; padding: 6px 16px; border: 1px solid var(--line);
   border-radius: 10px; background: var(--night-2);
 }
 .legend-title {
-  margin: 0 0 8px; color: var(--muted); font: 0.75rem system-ui, sans-serif;
+  margin: 0; color: var(--muted); font: 0.7rem system-ui, sans-serif;
   text-transform: uppercase; letter-spacing: 0.18em;
 }
 .leg {
-  display: flex; align-items: center; gap: 12px; padding: 8px 6px; border-radius: 6px;
-  text-decoration: none; color: var(--petal); font: 1.05rem system-ui, sans-serif;
+  display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 6px;
+  text-decoration: none; color: var(--petal); font: 0.92rem system-ui, sans-serif;
   transition: background 0.2s;
 }
-.leg:hover, .leg:focus { background: rgba(245, 200, 66, 0.08); outline: none; }
-.leg-flower { color: var(--daffodil); font-size: 1.1rem; width: 1.2em; text-align: center; }
-.leg-name { flex: 1; }
-.leg-count { color: var(--muted); font-size: 0.9rem; }
+.leg:hover, .leg:focus { background: rgba(245, 200, 66, 0.1); outline: none; }
+.leg-flower { color: var(--daffodil); font-size: 0.95rem; }
+.leg-count { color: var(--muted); font-size: 0.8rem; }
 
 /* Astronomy Basics boxes link to their category page */
 .b-box.linked { position: relative; padding-right: 40px; transition: border-color 0.2s; }
