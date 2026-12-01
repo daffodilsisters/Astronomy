@@ -38,7 +38,7 @@
 
   // A little daffodil: six pale petals around a ruffled golden trumpet
   function daffodil(parent, x, y) {
-    const g = el("g", { transform: `translate(${x},${y}) scale(1.6)` }, parent);
+    const g = el("g", { transform: `translate(${x},${y}) scale(0.6)` }, parent);
     const f = el("g", { class: "daff" }, g);
     for (let i = 0; i < 6; i++) {
       el("ellipse", { cx: 0, cy: -7, rx: 3.6, ry: 7, fill: "#fbe9a0",
@@ -49,25 +49,64 @@
     el("circle", { r: 1.8, fill: "#d9840f" }, f);
   }
 
+  // Every object gets a small framed picture next to its daffodil, joined by a thin line.
+  // Pictures are placed one by one, each in the first nearby spot that doesn't cover another.
+  const T = 96, GAP = 22, LABEL = 22;           // picture size, gap from daffodil, room for the name
+  const placed = [];
+  const free = (x, y) => x >= 4 && y >= 4 && x + T <= W - 4 && y + T + LABEL <= H - 4 &&
+    placed.every(b => x + T + 6 < b.x || b.x + T + 6 < x || y + T + LABEL + 6 < b.y || b.y + T + LABEL + 6 < y);
+  function spot(mx, my) {
+    for (let ring = 1; ring <= 6; ring++) {
+      const d = GAP + (ring - 1) * 60;
+      for (let k = 0; k < 8; k++) {
+        const ang = (k * 45 - 90) * rad;
+        const cx = mx + Math.cos(ang) * (d + T / 2), cy = my + Math.sin(ang) * (d + T / 2);
+        const x = cx - T / 2, y = cy - (T + LABEL) / 2;
+        if (free(x, y)) return { x, y };
+      }
+    }
+    return { x: Math.min(Math.max(4, mx - T / 2), W - T - 4), y: Math.min(Math.max(4, my + GAP), H - T - LABEL - 4) };
+  }
+  const short = s => (s.length > 14 ? s.slice(0, 13) + "…" : s);
+
   const ours = el("g", {});
-  data.deep.forEach(o => {
-    const [x, y] = proj(o.ra, o.dec);
-    const a = el("a", { href: `/${o.slug}/`, class: "obj" }, ours);
-    el("circle", { cx: x, cy: y, r: 26, fill: "#f5c842", filter: "url(#glow)", opacity: 0.5 }, a);
+  const marks = data.deep.map(o => ({ o, xy: proj(o.ra, o.dec) }));
+  marks.sort((a, b) => a.xy[0] - b.xy[0]);
+  marks.forEach(({ o, xy: [x, y] }) => {
+    const b = spot(x, y);
+    placed.push(b);
+    const a = el("a", { href: `/${o.slug}/`, class: "obj", "data-cat": o.cat || "" }, ours);
+    a.appendChild(document.createElementNS(NS, "title")).textContent =
+      `${o.name}${o.kind ? " · " + o.kind : ""} · ${o.nights} night${o.nights === 1 ? "" : "s"}`;
+    // line from the daffodil to the nearest edge of the picture
+    const ex = Math.min(Math.max(x, b.x), b.x + T), ey = Math.min(Math.max(y, b.y), b.y + T);
+    el("line", { x1: x, y1: y, x2: ex, y2: ey, class: "lead" }, a);
+    el("rect", { x: b.x, y: b.y, width: T, height: T, rx: 3, class: "frame-bg" }, a);
+    if (o.img) {
+      el("image", { href: o.img, x: b.x, y: b.y, width: T, height: T,
+        preserveAspectRatio: "xMidYMid slice" }, a);
+    } else {
+      el("text", { x: b.x + T / 2, y: b.y + T / 2 + 8, class: "frame-empty" }, a).textContent = "✿";
+    }
+    el("rect", { x: b.x, y: b.y, width: T, height: T, rx: 3, class: "frame" }, a);
+    el("text", { x: b.x + T / 2, y: b.y + T + 17, class: "label" }, a).textContent = short(o.name);
+    el("circle", { cx: x, cy: y, r: 10, fill: "#f5c842", filter: "url(#glow)", opacity: 0.5 }, a);
     daffodil(a, x, y);
-    el("circle", { cx: x, cy: y, r: 34, fill: "transparent" }, a);   // big tap target
-    a.addEventListener("mouseenter", () => show(o, a));
-    a.addEventListener("mouseleave", () => (tip.hidden = true));
+    el("circle", { cx: x, cy: y, r: 14, fill: "transparent" }, a);   // tap target
   });
 
-  function show(o, a) {
-    const box = a.getBoundingClientRect(), wrap = svg.parentNode.getBoundingClientRect();
-    tip.innerHTML = `${o.img ? `<img src="${o.img}" alt="">` : ""}
-      <strong>${o.name}</strong><span>${o.kind}${o.kind ? " · " : ""}${o.nights} night${o.nights === 1 ? "" : "s"}</span>`;
-    tip.hidden = false;
-    const left = Math.min(box.left - wrap.left + 30, wrap.width - tip.offsetWidth - 8);
-    tip.style.left = Math.max(8, left) + "px";
-    tip.style.top = Math.max(8, box.top - wrap.top - tip.offsetHeight / 2) + "px";
-  }
+  // Legend: hovering a category lights up its daffodils and fades out the rest
+  document.querySelectorAll(".leg").forEach(leg => {
+    const cat = leg.dataset.cat;
+    const on = () => {
+      svg.classList.add("filtering");
+      ours.querySelectorAll(".obj").forEach(a => a.classList.toggle("hi", a.dataset.cat === cat));
+    };
+    const off = () => svg.classList.remove("filtering");
+    leg.addEventListener("mouseenter", on);
+    leg.addEventListener("mouseleave", off);
+    leg.addEventListener("focus", on);
+    leg.addEventListener("blur", off);
+  });
 
 })();

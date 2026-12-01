@@ -7,7 +7,7 @@ name: Build site
 on:
   push:
     branches: [main]
-    paths: ["objects/**", "home.md", "site/**", "build.py", "docs/**", "pipeline/**", "*.jpg", "*.jpeg", "*.png", "*.heic"]
+    paths: ["objects/**", "home.md", "basics.md", "site/**", "build.py", "docs/**", "pipeline/**", "*.jpg", "*.jpeg", "*.png", "*.heic"]
   workflow_dispatch:
 
 permissions:

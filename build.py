@@ -107,20 +107,78 @@ TYPES = {   # the tags basics.md can use, and the "type:" values an objects/ fil
 }
 
 
-def build_basics(objs):
-    """basics.md -> /basics/. Each [[type]] tag becomes links to what we've published of that type."""
+PLURAL = {"nebula": "Nebulae", "galaxy": "Galaxies", "star cluster": "Star clusters"}
+
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def basics_text():
     f = ROOT / "basics.md"
-    if not f.exists():
+    return re.sub(r"<!--.*?-->", "", f.read_text(), flags=re.S) if f.exists() else ""
+
+
+def categories():
+    """The big boxes on basics.md (Star, Planet, Nebula, Galaxy, Star cluster), in page order.
+    Each becomes a legend line on the sky map and its own page at /basics/<slug>/."""
+    cats = []
+    for box in re.findall(r'<div class="b-box"[^>]*>(.*?)</div>', basics_text(), flags=re.S):
+        m = re.search(r"\*\*(.+?):\*\*\s*(.*?)(?:\n\s*\n|$)", box.strip(), flags=re.S)
+        if not m:
+            continue
+        title, intro = m.group(1).strip(), m.group(2).strip()
+        tag = re.search(r"\[\[([a-z-]+)\]\]", intro)
+        subs = []
+        for name, desc in re.findall(r"^\s*- \*(.+?):\*\s*(.+)$", box, flags=re.M):
+            t = re.search(r"\[\[([a-z-]+)\]\]", desc)
+            subs.append({"name": name.strip(), "tag": t.group(1) if t else "",
+                         "desc": re.sub(r"\s*\[\[[a-z-]+\]\]", "", desc).strip()})
+        cats.append({"title": title, "slug": slugify(title),
+                     "plural": PLURAL.get(title.lower(), title + "s"),
+                     "tag": tag.group(1) if tag else "",
+                     "intro": re.sub(r"\s*\[\[[a-z-]+\]\]", "", intro),
+                     "subs": subs})
+    return cats
+
+
+def obj_type(o):
+    return str(o.get("type", "")).strip().lower()
+
+
+def category_of(o, cats):
+    """Which big box an object belongs to: by its type:, or else by its kind: (e.g. "Nebula")."""
+    t, kind = obj_type(o), str(o.get("kind", "")).strip().lower()
+    for c in cats:
+        if t and (t == c["tag"] or t in {s["tag"] for s in c["subs"]}):
+            return c["slug"]
+    for c in cats:
+        if kind in (c["title"].lower(), c["plural"].lower()):
+            return c["slug"]
+    return ""
+
+
+def build_basics(objs):
+    """basics.md -> /basics/. Each [[type]] tag becomes links to what we've published of that type,
+    and each big box links to its category page."""
+    text = basics_text()
+    if not text:
         return None
-    text = re.sub(r"<!--.*?-->", "", f.read_text(), flags=re.S)
 
     def links(m):
-        shot = [o for o in objs if str(o.get("type", "")).strip().lower() == m.group(1)]
+        shot = [o for o in objs if obj_type(o) == m.group(1)]
         if not shot:
             return ""
         items = ", ".join(f'<a href="/{o["slug"]}/">{html.escape(o["name"])}</a>' for o in shot)
         return f'<span class="shot">We\'ve photographed: {items}</span>'
 
+    def box(m):
+        inner = re.sub(r"\*\*(.+?):\*\*",
+                       lambda t: f'<strong><a class="box-link" href="/basics/{slugify(t.group(1))}/">{t.group(1)}</a>:</strong>',
+                       m.group(2), count=1)
+        return f'<div class="b-box linked"{m.group(1)}>{inner}</div>'
+
+    text = re.sub(r'<div class="b-box"([^>]*)>(.*?)</div>', box, text, flags=re.S)
     body_html = markdown.markdown(extensions=["md_in_html"], text=re.sub(r"\s*\[\[([a-z-]+)\]\]", lambda m: " " + links(m), text))
     body = f"""
 <article class="object basics">
@@ -130,25 +188,72 @@ def build_basics(objs):
     return page("Astronomy Basics · Daffodil Sisters", body)
 
 
+def card(o):
+    return f"""<a class="card" href="/{o['slug']}/">
+  <img src="{thumb(o)}" alt="{html.escape(o['name'])}" loading="lazy">
+  <div class="card-text"><h3>{html.escape(o['name'])}</h3>
+  <p>{html.escape(o.get('kind', ''))} · {len(o['nights'])} night{'s' if len(o['nights']) != 1 else ''}</p></div>
+</a>"""
+
+
+def cards_or_soon(shot):
+    if not shot:
+        return '<p class="empty">Nothing yet, coming soon.</p>'
+    return f'<div class="grid">{"".join(card(o) for o in shot)}</div>'
+
+
+def build_category(c, objs, cats):
+    """/basics/<slug>/: the box from Astronomy Basics, then everything we've shot, grouped by kind."""
+    mine = [o for o in objs if category_of(o, cats) == c["slug"]]
+    sections = []
+    if c["subs"]:
+        for s in c["subs"]:
+            shot = [o for o in mine if s["tag"] and obj_type(o) == s["tag"]]
+            sections.append(f"""<section class="sub">
+  <h2>{html.escape(s['name'])}</h2>
+  <div class="sub-desc">{markdown.markdown(s['desc'][:1].upper() + s['desc'][1:])}</div>
+  {cards_or_soon(shot)}
+</section>""")
+        known = {s["tag"] for s in c["subs"]}
+        other = [o for o in mine if obj_type(o) not in known]
+        if other:
+            sections.append(f'<section class="sub"><h2>Other</h2>{cards_or_soon(other)}</section>')
+    else:
+        sections.append(f'<section class="sub"><h2>What we\'ve photographed</h2>{cards_or_soon(mine)}</section>')
+
+    body = f"""
+<article class="object basics category">
+  <p class="kind"><a href="/basics/">Astronomy Basics</a></p>
+  <h1>{html.escape(c['plural'])}</h1>
+  <div class="b-box">{markdown.markdown(f"**{c['title']}:** {c['intro']}")}</div>
+  {''.join(sections)}
+  <p class="back"><a href="/basics/">← Astronomy Basics</a> &nbsp; <a href="/">← Back to the sky</a></p>
+</article>"""
+    return page(f"{c['plural']} · Daffodil Sisters", body)
+
+
+def thumb(o):
+    # newest telescope photo; before there is one, fall back to a drawing
+    for n in o["nights"]:
+        if n.get("photo"):
+            return media(o, n["photo"])
+    for n in o["nights"]:
+        for side in ("left", "right"):
+            if (n.get(side) or {}).get("drawing"):
+                return media(o, n[side]["drawing"])
+    return ""
+
+
 def build_home(objs):
+    cats = categories()
     # the Moon and planets move around, so they get a page and a card but no daffodil
     sky = [o for o in objs if not o.get("solar_system")]
-
-    def thumb(o):
-        # newest telescope photo; before there is one, fall back to a drawing
-        for n in o["nights"]:
-            if n.get("photo"):
-                return media(o, n["photo"])
-        for n in o["nights"]:
-            for side in ("left", "right"):
-                if (n.get(side) or {}).get("drawing"):
-                    return media(o, n[side]["drawing"])
-        return ""
 
     data = {
         "deep": [
             {"name": o["name"], "slug": o["slug"], "ra": o["ra"], "dec": o["dec"],
-             "kind": o.get("kind", ""), "img": thumb(o), "nights": len(o["nights"])}
+             "kind": o.get("kind", ""), "img": thumb(o), "nights": len(o["nights"]),
+             "cat": category_of(o, cats)}
             for o in sky
         ],
     }
@@ -158,20 +263,23 @@ def build_home(objs):
         return max((str(n["date"]) for n in o["nights"]), default="")
     recent = sorted(objs, key=latest, reverse=True)[:5]
 
-    cards = "\n".join(
-        f"""<a class="card" href="/{o['slug']}/">
-  <img src="{thumb(o)}" alt="{html.escape(o['name'])}" loading="lazy">
-  <div class="card-text"><h3>{html.escape(o['name'])}</h3>
-  <p>{html.escape(o.get('kind', ''))} · {len(o['nights'])} night{'s' if len(o['nights']) != 1 else ''}</p></div>
-</a>""" for o in recent
-    ) or '<p class="empty">Our first night under the stars is coming soon.</p>'
+    cards = "\n".join(card(o) for o in recent) or '<p class="empty">Our first night under the stars is coming soon.</p>'
+
+    # legend under the map: hover a line to light up those daffodils, tap it for that category's page
+    legend = "".join(
+        f'<a class="leg" href="/basics/{c["slug"]}/" data-cat="{c["slug"]}">'
+        f'<span class="leg-flower">✿</span><span class="leg-name">{html.escape(c["title"])}</span>'
+        f'<span class="leg-count">{sum(1 for o in objs if category_of(o, cats) == c["slug"])}</span></a>'
+        for c in cats)
+    legend_html = (f'<section class="legend"><p class="legend-title">Legend · hover to highlight, tap to see them all</p>'
+                   f'{legend}</section>') if legend else ""
 
     body = f"""
 <section class="sky-wrap">
   <svg id="sky" viewBox="0 0 2000 1000" role="img" aria-label="The Milky Way, with a daffodil on everything we've found"></svg>
-  <div id="tip" class="tip" hidden></div>
 </section>
 <p class="credit">NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: <a href="https://gea.esac.esa.int/archive/documentation/GDR2/Miscellaneous/sec_credit_and_citation_instructions/">ESA/Gaia/DPAC</a>. Constellation figures based on those developed for the IAU by Alan MacRobert of Sky and Telescope magazine (Roger Sinnott and Rick Fienberg).</p>
+{legend_html}
 {about_html()}
 <section>
   <h2 class="section-title">Most recent</h2>
@@ -262,6 +370,10 @@ def main():
     if basics:
         (OUT / "basics").mkdir(exist_ok=True)
         (OUT / "basics" / "index.html").write_text(basics)
+        cats = categories()
+        for c in cats:
+            (OUT / "basics" / c["slug"]).mkdir(exist_ok=True)
+            (OUT / "basics" / c["slug"] / "index.html").write_text(build_category(c, objs, cats))
     for o in objs:
         bad = o.get("type") and str(o["type"]).strip().lower() not in TYPES
         if bad:
