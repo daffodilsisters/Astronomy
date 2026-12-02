@@ -29,7 +29,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
 
 /* Sky chart */
 .sky-wrap { position: relative; margin: 10px auto 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #000; }
-#sky { width: 100%; height: auto; display: block; }
+.skymap { width: 100%; height: auto; display: block; }
 .obj { cursor: pointer; }
 .daff { transform-box: fill-box; transform-origin: center; transition: transform 0.2s; }
 .obj:hover .daff { transform: scale(1.35) rotate(15deg); }
@@ -176,7 +176,7 @@ figure img { width: 100%; border-radius: 8px; }
 .obj .label { fill: #fff; font: 15px system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: #000; stroke-width: 3px; }
 .obj:hover .frame, .obj.hi .frame { stroke: var(--daffodil); stroke-width: 3; }
 .obj { transition: opacity 0.25s; }
-#sky.filtering .obj:not(.hi) { opacity: 0.12; }
+.skymap.filtering .obj:not(.hi) { opacity: 0.12; }
 .legend {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 22px;
   margin: 8px 0 0; padding: 4px 16px 4px; border: 1px solid var(--line);
@@ -208,3 +208,8 @@ figure img { width: 100%; border-radius: 8px; }
 .sub-desc { color: #c9d1e0; margin-bottom: 14px; }
 .sub-desc p { margin: 0; }
 .category .back a { margin-right: 18px; }
+
+/* Second map: constellation lines over the Milky Way */
+.skymap .overlay { mix-blend-mode: screen; opacity: 0.55; pointer-events: none; }
+.const-wrap { margin: 0 0 50px; }
+.const-wrap .sky-wrap { margin-top: 0; }

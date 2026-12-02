@@ -1,8 +1,10 @@
 // Daffodil Sisters sky: the whole sky as one Milky Way panorama (NASA/Gaia,
 // galactic coordinates), with a daffodil at the real spot of everything we've found.
 (function () {
-  const svg = document.getElementById("sky");
-  const tip = document.getElementById("tip");
+  const maps = [...document.querySelectorAll("svg.skymap")];
+  maps.forEach((svg, idx) => drawSky(svg, idx));
+
+  function drawSky(svg, idx) {
   const data = window.SKY_DATA || { deep: [] };
   const NS = "http://www.w3.org/2000/svg";
   const W = 2000, H = 1000;
@@ -32,9 +34,14 @@
   }
 
   const defs = el("defs", {});
-  defs.innerHTML = `<filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+  defs.innerHTML = `<filter id="glow${idx}" x="-200%" y="-200%" width="500%" height="500%">
     <feGaussianBlur stdDeviation="6"/></filter>`;
   el("image", { href: "/milkyway.jpg", x: 0, y: 0, width: W, height: H, preserveAspectRatio: "none" });
+  // optional second layer, e.g. NASA's constellation figures (white lines on black, so "screen" drops the black)
+  if (svg.dataset.overlay) {
+    el("image", { href: svg.dataset.overlay, x: 0, y: 0, width: W, height: H, preserveAspectRatio: "none",
+      class: "overlay" });
+  }
 
   // A little daffodil: six pale petals around a ruffled golden trumpet
   function daffodil(parent, x, y) {
@@ -90,19 +97,21 @@
     }
     el("rect", { x: b.x, y: b.y, width: T, height: T, rx: 3, class: "frame" }, a);
     el("text", { x: b.x + T / 2, y: b.y + T + 17, class: "label" }, a).textContent = short(o.name);
-    el("circle", { cx: x, cy: y, r: 10, fill: "#f5c842", filter: "url(#glow)", opacity: 0.5 }, a);
+    el("circle", { cx: x, cy: y, r: 10, fill: "#f5c842", filter: `url(#glow${idx})`, opacity: 0.5 }, a);
     daffodil(a, x, y);
     el("circle", { cx: x, cy: y, r: 14, fill: "transparent" }, a);   // tap target
   });
 
-  // Legend: hovering a category lights up its daffodils and fades out the rest
+  }
+
+  // Legend: hovering a category lights up its daffodils (on every map) and fades out the rest
   document.querySelectorAll(".leg").forEach(leg => {
     const cat = leg.dataset.cat;
-    const on = () => {
+    const on = () => maps.forEach(svg => {
       svg.classList.add("filtering");
-      ours.querySelectorAll(".obj").forEach(a => a.classList.toggle("hi", a.dataset.cat === cat));
-    };
-    const off = () => svg.classList.remove("filtering");
+      svg.querySelectorAll(".obj").forEach(a => a.classList.toggle("hi", a.dataset.cat === cat));
+    });
+    const off = () => maps.forEach(svg => svg.classList.remove("filtering"));
     leg.addEventListener("mouseenter", on);
     leg.addEventListener("mouseleave", off);
     leg.addEventListener("focus", on);

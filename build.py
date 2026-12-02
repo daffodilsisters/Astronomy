@@ -244,6 +244,20 @@ def thumb(o):
     return ""
 
 
+def constellations_html():
+    """A second copy of the sky map, with NASA's constellation figures laid over the Milky Way.
+    Shows up once docs/constellations.png exists (white lines on black, galactic, same map set)."""
+    if not (OUT / "constellations.png").exists():
+        return ""
+    return """<section class="const-wrap">
+  <h2 class="section-title">Our sky with the constellations</h2>
+  <div class="sky-wrap">
+    <svg id="sky-const" class="skymap" data-overlay="/constellations.png" viewBox="0 0 2000 1000" role="img"
+         aria-label="The Milky Way with the constellation figures, and a daffodil on everything we've found"></svg>
+  </div>
+</section>"""
+
+
 def build_home(objs):
     cats = categories()
     # the Moon and planets move around, so they get a page and a card but no daffodil
@@ -276,11 +290,12 @@ def build_home(objs):
 
     body = f"""
 <section class="sky-wrap">
-  <svg id="sky" viewBox="0 0 2000 1000" role="img" aria-label="The Milky Way, with a daffodil on everything we've found"></svg>
+  <svg id="sky" class="skymap" viewBox="0 0 2000 1000" role="img" aria-label="The Milky Way, with a daffodil on everything we've found"></svg>
 </section>
 {legend_html}
 <p class="credit">NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: <a href="https://gea.esac.esa.int/archive/documentation/GDR2/Miscellaneous/sec_credit_and_citation_instructions/">ESA/Gaia/DPAC</a>. Constellation figures based on those developed for the IAU by Alan MacRobert of Sky and Telescope magazine (Roger Sinnott and Rick Fienberg).</p>
 {about_html()}
+{constellations_html()}
 <section>
   <h2 class="section-title">Most recent</h2>
   <div class="grid">{cards}</div>
