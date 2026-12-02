@@ -178,16 +178,16 @@ figure img { width: 100%; border-radius: 8px; }
 .obj { transition: opacity 0.25s; }
 #sky.filtering .obj:not(.hi) { opacity: 0.12; }
 .legend {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px;
-  margin: 8px 0 0; padding: 6px 16px; border: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 22px;
+  margin: 8px 0 0; padding: 4px 16px 4px; border: 1px solid var(--line);
   border-radius: 10px; background: var(--night-2);
 }
 .legend-title {
-  margin: 0; color: var(--muted); font: 0.7rem system-ui, sans-serif;
+  flex-basis: 100%; text-align: center; text-indent: 0.18em; margin: 0; line-height: 1.4; color: var(--muted); font: 0.7rem system-ui, sans-serif;
   text-transform: uppercase; letter-spacing: 0.18em;
 }
 .leg {
-  display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 6px;
+  display: flex; align-items: center; gap: 6px; padding: 1px 6px; line-height: 1.4; border-radius: 6px;
   text-decoration: none; color: var(--petal); font: 0.92rem system-ui, sans-serif;
   transition: background 0.2s;
 }
