@@ -1,9 +1,13 @@
 <!-- Text for the landing page, shown below the Milky Way panorama.
      Each "## " heading becomes its own box. -->
 
+## Who
+
+Two sisters, with some technical support from Mom and Dad. We pick out the most interesting things in the sky and learn all about them.
+
 ## What
 
-Stars! This includes nebulae, galaxies, and star clusters. Sometimes they're close and sometimes they're really really far away. Usually we photograph things with an apparent size between half a degree and 3 degrees.
+Mostly stars! This includes nebulae, galaxies, and star clusters. Sometimes they're close and sometimes they're really really far away. Usually we photograph things with an apparent size between half a degree and 3 degrees.
 
 ## When
 
