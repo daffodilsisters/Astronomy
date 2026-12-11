@@ -333,6 +333,13 @@ def capture_block(n):
     return f'<dl class="capture">{cells}</dl>'
 
 
+def how_block(n):
+    """'How we made this picture' note, under the capture card (how_made: in the night)."""
+    if not n.get("how_made"):
+        return ""
+    return f'<div class="how-made"><h3>How we made this picture</h3>{md(n["how_made"])}</div>'
+
+
 def build_object(o):
     nights = []
     for n in o["nights"]:
@@ -352,6 +359,7 @@ def build_object(o):
   <div class="sides">{side(left, 'left')}{side(right, 'right')}</div>
   {learned}
   {capture_block(n)}
+  {how_block(n)}
 </section>""")
 
     body = f"""

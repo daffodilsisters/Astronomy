@@ -215,3 +215,6 @@ figure img { width: 100%; border-radius: 8px; }
 .skymap .overlay { mix-blend-mode: screen; opacity: 0.8; pointer-events: none; }
 .const-wrap { margin: 0 0 50px; }
 .const-wrap .sky-wrap { margin-top: 0; }
+.how-made { margin-top: 18px; color: var(--muted); }
+.how-made h3 { margin: 0 0 6px; font-weight: normal; color: var(--daffodil); font-size: 1rem; }
+.how-made p { margin: 0 0 0.5em; }
