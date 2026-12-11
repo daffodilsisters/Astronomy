@@ -258,6 +258,13 @@ def constellations_html():
 </section>"""
 
 
+def universe_link():
+    if not (ROOT / "universe.yaml").exists():
+        return ""
+    return ('<a class="ou-link" href="/our-universe/"><h3>🦄 Our Universe <span class="arrow">→</span></h3>'
+            '<p>Swipe through the coolest things in the sky and pick our next target.</p></a>')
+
+
 def build_home(objs):
     cats = categories()
     # the Moon and planets move around, so they get a page and a card but no daffodil
@@ -296,6 +303,7 @@ def build_home(objs):
 <p class="credit">NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: <a href="https://gea.esac.esa.int/archive/documentation/GDR2/Miscellaneous/sec_credit_and_citation_instructions/">ESA/Gaia/DPAC</a>. Constellation figures based on those developed for the IAU by Alan MacRobert of Sky and Telescope magazine (Roger Sinnott and Rick Fienberg).</p>
 {about_html()}
 {constellations_html()}
+{universe_link()}
 <section>
   <h2 class="section-title">Most recent</h2>
   <div class="grid">{cards}</div>
@@ -304,6 +312,49 @@ def build_home(objs):
 <script src="/sky.js?v={asset_version('sky.js')}"></script>
 """
     return page("Daffodil Sisters", body)
+
+
+def universe_targets(objs):
+    """universe.yaml + picture credits, with the gold star and our own photo where we have a page."""
+    f = ROOT / "universe.yaml"
+    if not f.exists():
+        return []
+    credits = json.loads((ROOT / "universe_credits.json").read_text()) if (ROOT / "universe_credits.json").exists() else {}
+    out = []
+    for t in yaml.safe_load(f.read_text()):
+        t = dict(t)
+        mine = [o for o in objs if not o.get("sample") and (o.get("universe") == t["slug"] or any(
+            re.search(r"(?<![\w])" + re.escape(i) + r"(?![\w])", o["name"]) for i in t["ids"]))]
+        mine = [o for o in mine if thumb(o)]
+        c = credits.get(t["slug"], {})
+        t["got"] = bool(mine)
+        t["img"] = thumb(mine[0]) if mine else f"/our-universe/{t['slug']}.jpg"
+        t["link"] = f"/{mine[0]['slug']}/" if mine else ""
+        t["credit"] = (f'{html.escape(c.get("by", ""))}, {html.escape(c.get("license", ""))}, '
+                       f'via <a href="{html.escape(c.get("page", ""))}">Wikimedia Commons</a>') if c else ""
+        out.append(t)
+    return out
+
+
+def build_universe(objs):
+    targets = universe_targets(objs)
+    if not targets:
+        return None
+    body = f"""
+<div class="ou-wrap">
+  <div class="ou-top">
+    <a class="home" href="/"><span class="flower">✿</span> Home</a>
+    <h1>Our Universe</h1>
+    <div id="moon"></div>
+    <div class="ou-filter"><button class="on" data-m="all">All</button><button data-m="good">🦄 Good now</button><button data-m="picks">♥ Our picks</button></div>
+  </div>
+  <div id="deck"></div>
+  <p id="empty" hidden>Nothing here yet. Tap the ♥ on a card to add it to your picks!</p>
+  <div class="ou-nav"><button id="prev" aria-label="Back">‹</button><div id="jump"></div><button id="next" aria-label="Next">›</button></div>
+</div>
+<script>window.UNIVERSE = {json.dumps({"targets": targets})};</script>
+<script src="/universe.js?v={asset_version('universe.js')}"></script>"""
+    return page("Our Universe · Daffodil Sisters", body).replace("<body>", '<body class="ou">', 1)
 
 
 def photo_block(o, n):
@@ -412,6 +463,11 @@ def main():
         d = OUT / o["slug"]
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(build_object(o))
+
+    universe = build_universe(objs)
+    if universe:
+        (OUT / "our-universe").mkdir(exist_ok=True)
+        (OUT / "our-universe" / "index.html").write_text(universe)
 
     print(f"Built {len(objs)} object page(s) into docs/")
 
