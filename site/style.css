@@ -218,3 +218,60 @@ figure img { width: 100%; border-radius: 8px; }
 .how-made { margin-top: 18px; color: var(--muted); }
 .how-made h3 { margin: 0 0 6px; font-weight: normal; color: var(--daffodil); font-size: 1rem; }
 .how-made p { margin: 0 0 0.5em; }
+
+/* Our Universe: link box on the home page */
+.ou-link { display: block; margin: 0 0 34px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none;
+  background: linear-gradient(120deg, #1d1a4a, #13203a 55%, #2a1838); }
+.ou-link:hover { border-color: var(--daffodil); }
+.ou-link h3 { margin: 0 0 4px; font-weight: normal; font-size: 1.5rem; color: #fff; }
+.ou-link p { margin: 0; color: var(--muted); }
+
+/* Our Universe page: one full-screen card per target, swipe sideways */
+body.ou { overflow: hidden; }
+body.ou .site-header, body.ou .site-footer { display: none; }
+body.ou main { max-width: none; padding: 0; }
+.ou-wrap { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+.ou-top { display: flex; align-items: center; gap: 12px; padding: 10px 16px; flex-wrap: wrap; font: 15px system-ui, sans-serif; }
+.ou-top .home { text-decoration: none; white-space: nowrap; }
+.ou-top h1 { margin: 0; font: normal 1.35rem Georgia, serif; white-space: nowrap; }
+#moon { flex: 1 1 320px; background: var(--night-2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; color: var(--muted); }
+#moon b { color: var(--petal); font-weight: 600; }
+.ou-filter { display: flex; gap: 6px; }
+.ou-filter button { font: 15px system-ui, sans-serif; background: var(--night-2); color: var(--petal); border: 1px solid var(--line); border-radius: 20px; padding: 6px 12px; cursor: pointer; }
+.ou-filter button.on { background: var(--daffodil); color: #1a1400; border-color: var(--daffodil); }
+#deck { flex: 1; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+#deck::-webkit-scrollbar { display: none; }
+.ou-card { flex: 0 0 100%; scroll-snap-align: start; overflow-y: auto; padding: 4px 16px 16px; display: flex; flex-direction: column; align-items: center; }
+.ou-card[hidden] { display: none; }
+.ou-pic { position: relative; width: min(100%, calc((100dvh - 400px) * 16 / 9)); min-width: min(100%, 420px); aspect-ratio: 16 / 9; flex: none; }
+.ou-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: #000; }
+.ou-text { width: min(100%, 900px); padding-top: 10px; }
+.ou-head { display: flex; align-items: flex-start; gap: 12px; }
+.ou-head h2 { flex: 1; margin: 0; font-weight: normal; font-size: 1.7rem; line-height: 1.2; }
+.ou-id { color: var(--daffodil); }
+.heart { font-size: 1.9rem; line-height: 1; background: none; border: 2px solid var(--line); color: var(--line); border-radius: 50%; width: 52px; height: 52px; cursor: pointer; flex: none; }
+.heart.on { color: #ff4f8b; border-color: #ff4f8b; background: rgba(255, 79, 139, 0.12); }
+.ou-kind { margin: 4px 0 8px; color: var(--muted); font: 15px system-ui, sans-serif; }
+.moon-tag { white-space: nowrap; color: var(--petal); }
+.moon-tag.dark { color: #b9c7ff; }
+.ou-blurb { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+.ou-credit { margin: 0; color: var(--muted); font: 12px system-ui, sans-serif; }
+.ou-credit a { color: var(--muted); }
+.ou-mine { margin: 0; font: 16px system-ui, sans-serif; }
+.sticker { position: absolute; top: -10px; display: flex; flex-direction: column; align-items: center; text-decoration: none; font: 700 13px system-ui, sans-serif; filter: drop-shadow(0 3px 4px rgba(0,0,0,.6)); transform: rotate(-8deg); }
+.sticker span { margin-top: -6px; background: #fff; color: #333; border-radius: 10px; padding: 2px 8px; }
+.sticker.star { left: -8px; }
+.sticker.star svg { width: 96px; height: 96px; }
+.sticker.uni { right: -8px; transform: rotate(8deg); }
+.sticker.uni i { font-style: normal; font-size: 46px; width: 82px; height: 82px; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 4px solid #f3b6dd; }
+.sticker.uni.rainbow i { border: 5px solid transparent; background: linear-gradient(#fff, #fff) padding-box, conic-gradient(#ff4d4d, #ffa64d, #ffe14d, #6be36b, #4dc3ff, #8c6bff, #ff6bd6, #ff4d4d) border-box; box-shadow: 0 0 18px rgba(255, 140, 220, 0.8); }
+.sticker.uni.rainbow span { background: linear-gradient(90deg, #ff4d4d, #ffa64d, #e8c800, #3fbf3f, #3aa0e0, #8c6bff); color: #fff; }
+.ou-nav { display: flex; align-items: center; gap: 8px; padding: 6px 10px 10px; }
+.ou-nav > button { flex: none; font-size: 1.4rem; width: 44px; height: 40px; border-radius: 10px; background: var(--night-2); color: var(--daffodil); border: 1px solid var(--line); cursor: pointer; }
+#jump { flex: 1; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+#jump::-webkit-scrollbar { display: none; }
+#jump a { flex: none; font: 14px system-ui, sans-serif; text-decoration: none; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; }
+#jump a.on { background: var(--daffodil); color: #1a1400; border-color: var(--daffodil); }
+#empty { margin: 40px auto; color: var(--muted); text-align: center; }
+@media (max-width: 700px) { .ou-top h1 { display: none; } .ou-head h2 { font-size: 1.35rem; } .ou-blurb { font-size: 1.02rem; } .sticker.star svg { width: 70px; height: 70px; } .sticker.uni i { width: 62px; height: 62px; font-size: 34px; } }
+.ou-soon { width: 100%; height: 100%; border-radius: 12px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); font: 1.3rem Georgia, serif; background: radial-gradient(circle at 30% 40%, #1d2b52, #000 70%); }
