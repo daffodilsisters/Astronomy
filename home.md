@@ -15,7 +15,7 @@ At night, obviously. But specifically when things are about 40 to 75 degrees abo
 
 ## Where
 
-We have Bortle Class 3 skies where we live in Vermont, which means it's pretty dark. If you live in a city you might have class 9 skies, and in the middle of the ocean or the desert maybe class 1 skies.
+Our backyard in Vermont has Bortle Class 4 skies, on the darker side of class 4, which means it's pretty dark. We measured it ourselves: on December 10, 2026, with the Moon down, our own telescope pictures showed the sky at about 21.2 magnitudes per square arcsecond (give or take 0.3). We worked that out by comparing the sky's glow to about 90 stars whose brightness is already known. We plan to check it again on a clear night after midnight. If you live in a city you might have class 9 skies, and in the middle of the ocean or the desert maybe class 1 skies.
 
 ## How
 

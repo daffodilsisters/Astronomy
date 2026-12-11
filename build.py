@@ -314,7 +314,15 @@ def photo_block(o, n):
     return f'<div class="pending"><span class="flower">✿</span><strong>Photo pending</strong>{where}</div>'
 
 
-BORTLE = {"Vermont": 3, "Maine": 2}   # our usual skies; a night can override with bortle:
+BORTLE = {"Vermont": 4, "Maine": 2}   # our usual skies (Vermont measured 2026-12-10); a night can override with bortle:
+
+
+def sky_text(bortle, mag):
+    """'Bortle 4', plus our measured sky brightness when the night has sky_mag: (mag/arcsec²)."""
+    s = f"Bortle {bortle}" if bortle else ""
+    if mag:
+        s = f"{s} (measured {mag} mag/arcsec²)".strip()
+    return s
 
 
 def capture_block(n):
@@ -327,7 +335,7 @@ def capture_block(n):
     if n.get("exposures"):
         time = f"{time} ({n['exposures']})" if time else n["exposures"]
     rows = [("Telescope", n.get("telescope")), ("Capture time", time), ("Location", loc),
-            ("Sky", f"Bortle {bortle}" if bortle else ""), ("Captured", fmt_date(n["date"])),
+            ("Sky", sky_text(bortle, n.get("sky_mag"))), ("Captured", fmt_date(n["date"])),
             ("Photo", "Daffodil Sisters")]
     cells = "".join(f'<div><dt>{k}</dt><dd>{html.escape(str(v))}</dd></div>' for k, v in rows if v)
     return f'<dl class="capture">{cells}</dl>'

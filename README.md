@@ -73,7 +73,7 @@ dec: -5.39
 nights:
   - date: 2026-12-14
     photo: 2026-12-14.jpg
-    location: Vermont          # state only; Vermont = Bortle 3, Maine = Bortle 2 (override with bortle:)
+    location: Vermont          # state only; Vermont = Bortle 4 (measured), Maine = Bortle 2 (override with bortle:; add sky_mag: for a measured mag/arcsec²)
     telescope: ZWO Seestar S50
     total_time: 1.8 hours
     exposures: 332 × 20 sec
