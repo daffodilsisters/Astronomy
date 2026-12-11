@@ -50,7 +50,7 @@
   deck.innerHTML = D.targets.map((o, i) => `
 <section class="ou-card" id="${o.slug}" data-i="${i}">
   <div class="ou-pic">
-    <img src="${o.img}" alt="${esc(o.name)}" ${i > 2 ? 'loading="lazy"' : ""}>
+    <img src="${o.img}" alt="${esc(o.name)}" ${i > 2 ? 'loading="lazy"' : ""} onerror="this.outerHTML='<div class=&quot;ou-soon&quot;>✨ Picture coming soon ✨</div>'">
     ${o.got ? `<a class="sticker star" href="${o.link}" title="We got it!"><svg viewBox="0 0 100 100"><defs><radialGradient id="g${i}" cx="40%" cy="35%"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffd21f"/><stop offset="1" stop-color="#d99400"/></radialGradient></defs><path d="M50 4l13 30 32 3-24 21 7 32-28-17-28 17 7-32L5 37l32-3z" fill="url(#g${i})" stroke="#8a5a00" stroke-width="3" stroke-linejoin="round"/></svg><span>We got it!</span></a>` : ""}
     ${o.leaving ? `<span class="sticker uni rainbow"><i>🦄</i><span>Last chance!</span></span>` : o.good ? `<span class="sticker uni"><i>🦄</i><span>Good now</span></span>` : ""}
   </div>

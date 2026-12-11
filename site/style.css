@@ -243,7 +243,7 @@ body.ou main { max-width: none; padding: 0; }
 #deck::-webkit-scrollbar { display: none; }
 .ou-card { flex: 0 0 100%; scroll-snap-align: start; overflow-y: auto; padding: 4px 16px 16px; display: flex; flex-direction: column; align-items: center; }
 .ou-card[hidden] { display: none; }
-.ou-pic { position: relative; width: min(100%, calc((100dvh - 330px) * 16 / 9)); min-width: min(100%, 420px); aspect-ratio: 16 / 9; flex: none; }
+.ou-pic { position: relative; width: min(100%, calc((100dvh - 400px) * 16 / 9)); min-width: min(100%, 420px); aspect-ratio: 16 / 9; flex: none; }
 .ou-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: #000; }
 .ou-text { width: min(100%, 900px); padding-top: 10px; }
 .ou-head { display: flex; align-items: flex-start; gap: 12px; }
@@ -254,7 +254,7 @@ body.ou main { max-width: none; padding: 0; }
 .ou-kind { margin: 4px 0 8px; color: var(--muted); font: 15px system-ui, sans-serif; }
 .moon-tag { white-space: nowrap; color: var(--petal); }
 .moon-tag.dark { color: #b9c7ff; }
-.ou-blurb { margin: 0 0 8px; font-size: 1.15rem; line-height: 1.55; }
+.ou-blurb { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
 .ou-credit { margin: 0; color: var(--muted); font: 12px system-ui, sans-serif; }
 .ou-credit a { color: var(--muted); }
 .ou-mine { margin: 0; font: 16px system-ui, sans-serif; }
@@ -274,3 +274,4 @@ body.ou main { max-width: none; padding: 0; }
 #jump a.on { background: var(--daffodil); color: #1a1400; border-color: var(--daffodil); }
 #empty { margin: 40px auto; color: var(--muted); text-align: center; }
 @media (max-width: 700px) { .ou-top h1 { display: none; } .ou-head h2 { font-size: 1.35rem; } .ou-blurb { font-size: 1.02rem; } .sticker.star svg { width: 70px; height: 70px; } .sticker.uni i { width: 62px; height: 62px; font-size: 34px; } }
+.ou-soon { width: 100%; height: 100%; border-radius: 12px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); font: 1.3rem Georgia, serif; background: radial-gradient(circle at 30% 40%, #1d2b52, #000 70%); }
