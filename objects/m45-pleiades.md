@@ -8,6 +8,7 @@ nights:
   - date: 2026-12-10
     photo: 2026-12-10-landscape.jpg
     location: Vermont
+    sky_mag: 21.2              # measured from our own subs this night, ±0.3
     telescope: ZWO Seestar S50
     total_time: 1 hour 27 minutes
     exposures: 523 × 10 sec, IR-cut filter
