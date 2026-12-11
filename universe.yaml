@@ -1,6 +1,7 @@
 # "Our Universe": the girls' target picker at daffodilsisters.com/our-universe/
 # One card per target, in this order. Borrowed pictures are in docs/our-universe/, credits in credit: below.
 # moon: dark = needs a moonless night; ok = fine with the Moon up.
+# more: two extra sentences, shown just before the "Look for" hint.
 # A card gets the gold star (and our own photo) automatically once objects/ has a page
 # whose name contains one of its ids, e.g. "The Andromeda Galaxy (M31)".
 - slug: m1
@@ -16,6 +17,8 @@
     People in China saw the explosion in the year 1054, and it was so bright they could see it in the daytime for weeks!
     In the middle hides a tiny dead star that spins around 30 times every second, faster than a blender.
     Look for the messy orange and red strings, like a crab's legs, wrapped around a bluish glow.
+  more: >-
+    The leftover cloud is still growing, about 1,500 kilometers every second. That's fast enough to go from Vermont to California in about three seconds!
 - slug: m3
   ids: [M3]
   name: M3 Star Cluster
@@ -29,6 +32,8 @@
     Its stars are super old, more than 11 billion years, which is way older than the Earth.
     If you lived on a planet in the middle, your night sky would be full of thousands of bright stars and it would never really get dark!
     Look for the bright, crowded middle that fades out into lots of loose sparkly stars around the edges.
+  more: >-
+    Charles Messier made his list of fuzzy things so he would not mix them up with comets. M3 was the very first one on the list that he discovered himself, in 1764.
 - slug: m4
   ids: [M4]
   name: M4 Star Cluster
@@ -42,6 +47,8 @@
     It has some of the oldest stars ever found, almost as old as the universe itself.
     Scientists found a planet there that is about 13 billion years old, nearly three times older than Earth, so it is nicknamed the "Methuselah" planet.
     Look for a bar of brighter stars across its middle, and the colorful dust clouds around it. It sits low in our sky, so it needs a clear view to the south.
+  more: >-
+    It has lots of white dwarfs, which are dead stars about the size of Earth. One teaspoon of a white dwarf would weigh about as much as an elephant!
 - slug: m5
   ids: [M5]
   name: M5 Star Cluster
@@ -55,6 +62,8 @@
     It is one of the oldest things in our galaxy, about 13 billion years old.
     Many of its stars are red giants, old stars that have puffed up big and lazy, like a grandpa in a recliner.
     Look for the tight bright center and see if you can spot orange stars mixed in with the white ones.
+  more: >-
+    It is one of the biggest star balls in our galaxy, about 165 light-years across. A spaceship would need hundreds of thousands of years to cross it.
 - slug: m8
   ids: [M8]
   name: Lagoon Nebula
@@ -68,6 +77,8 @@
     It is so big that it looks three times wider than the full Moon in our sky.
     Inside it there are twisty "tornadoes" of gas, stirred up by hot young stars.
     Look for a dark river of dust cutting through the pink cloud, like a lagoon of water.
+  more: >-
+    On a dark summer night you can see it with just your eyes as a tiny fuzzy patch. Its middle has a shape some people call the Hourglass.
 - slug: m11
   ids: [M11]
   name: Wild Duck Cluster
@@ -81,6 +92,8 @@
     It got its name because its brightest stars make a V shape, like ducks flying south for the winter.
     All of its stars were born at the same time, so they are like 3,000 brothers and sisters who all share one birthday.
     Look for the V of bright stars and try to find the lead duck at the front.
+  more: >-
+    Its stars are about 250 million years old, which means they were born before the first dinosaurs. If you lived there, your night sky would be packed with bright stars.
 - slug: m13
   ids: [M13]
   name: Great Hercules Cluster
@@ -94,6 +107,8 @@
     In 1974 scientists beamed a radio message at it to say hi to anyone who might live there.
     The message travels at the speed of light, so it will not get there for about 22,000 more years. Don't wait up for an answer!
     Look for the fuzzy bright ball, and the chains of stars that look like little arms sticking out.
+  more: >-
+    Astronomer Edmond Halley, the one Halley's Comet is named after, found it in 1714. On a very dark night you can spot it with just your eyes as a fuzzy little star.
 - slug: m15
   ids: [M15]
   name: M15 Star Cluster
@@ -107,6 +122,8 @@
     Its middle is so crowded that stars sometimes bump into each other, like kids in a bounce house.
     Hidden inside it is a tiny glowing cloud from a dying star, the very first one ever found inside a star ball.
     Look for the super bright, tiny center that is much brighter than the rest of the cluster.
+  more: >-
+    It has more than 100 stars that pulse brighter and dimmer, like a slow blinking night light. It also has a lot of tiny spinning dead stars called pulsars.
 - slug: m16
   ids: [M16]
   name: Eagle Nebula
@@ -120,6 +137,8 @@
     It holds the famous "Pillars of Creation," fingers of dust about 4 light-years tall. That is so tall that light needs 4 years to climb from bottom to top!
     Baby stars are hiding inside the tips of the pillars like peas in a pod.
     Look for the dark eagle shape with spread wings, and the little pillars in the middle.
+  more: >-
+    The Hubble Space Telescope made the Pillars famous in 1995. The pillars are slowly being blown away by nearby stars, like sandcastles in the wind.
 - slug: m17
   ids: [M17]
   name: Omega Nebula
@@ -133,6 +152,8 @@
     It has lots of nicknames because people think it looks like a swan, a checkmark, a horseshoe, or even a lobster!
     There is enough gas in it to make about 800 stars like our Sun.
     Look for the bright bar with a hook at one end, and decide if you see a swan or something else.
+  more: >-
+    It is one of the brightest and busiest star nurseries in our galaxy. Its bright stars are hidden behind dust, so we only see the gas they light up.
 - slug: m20
   ids: [M20]
   name: Trifid Nebula
@@ -146,6 +167,8 @@
     "Trifid" means split into three, because dark dust lanes cut it into three slices like a pie.
     The pink part glows on its own, and the blue part is dust reflecting starlight, like fog around a streetlight.
     Look for the three dark lines that meet in the middle of the pink part.
+  more: >-
+    It is very young, only about 300,000 years old. That is a baby compared to our Sun, which is about 4.6 billion years old.
 - slug: m22
   ids: [M22]
   name: M22 Star Cluster
@@ -159,6 +182,8 @@
     It was one of the very first star balls ever discovered, way back in 1665.
     Scientists found two black holes hiding inside it, which surprised everyone.
     Look for a big round swarm of stars that is a little bit squished, like an egg.
+  more: >-
+    It has tens of thousands of stars, and many of them are much older than Earth. Some of its stars slowly pulse, getting brighter and dimmer every few hours.
 - slug: m27
   ids: [M27]
   name: Dumbbell Nebula
@@ -172,6 +197,8 @@
     It is named after the weights people lift at the gym, but lots of people think it looks more like an apple core.
     Billions of years from now, our own Sun will puff out a cloud like this too.
     Look for the two bright blobs that make an hourglass shape, with a tiny white star in the very middle.
+  more: >-
+    It was the very first nebula of its kind ever found, in 1764. The cloud is about a light-year and a half wide, so light takes a year and a half to cross it.
 - slug: m31
   ids: [M31]
   name: Andromeda Galaxy
@@ -185,6 +212,8 @@
     The light in this picture left Andromeda before there were any people on Earth.
     Andromeda and our Milky Way are slowly heading toward each other and will crash and mix together in about 4 or 5 billion years.
     Look for the dark dust lanes in the arms, and its two little buddy galaxies, one close and one a bit farther away.
+  more: >-
+    Some of its stars are big and bright enough that the Hubble telescope can see them one by one. It has about twice as many stars as our Milky Way.
 - slug: m33
   ids: [M33]
   name: Triangulum Galaxy
@@ -198,6 +227,8 @@
     It is the little sibling of our galaxy family, after big sister Andromeda and our own Milky Way.
     It has a star nursery called NGC 604 that is about 40 times bigger than the Orion Nebula.
     Look for the loose, floppy spiral arms and the little pink spots where new stars are being born.
+  more: >-
+    On a very dark night some people can see it with just their eyes, but it is very hard. It is spinning all the time, and one turn takes about 200 million years.
 - slug: m35
   ids: [M35]
   name: M35 Star Cluster
@@ -211,6 +242,8 @@
     Right next to it in pictures is a tiny, faint cluster called NGC 2158 that is about six times farther away.
     It is like seeing a flashlight right in front of you and another one way down the street.
     Look for the big sparkly group, then find the little fuzzy patch next to it.
+  more: >-
+    It is about as big as the full Moon in our sky, so it fills up our telescope's picture. Its stars are about 150 million years old, so they were already shining when dinosaurs were stomping around.
 - slug: m37
   ids: [M37]
   name: M37 Star Cluster
@@ -224,6 +257,8 @@
     It is the brightest of three star clusters in Auriga, the Charioteer.
     Some of its stars are orange giants, which look like gold sprinkles on a vanilla cupcake.
     Look for one bright orange star near the middle of the crowd.
+  more: >-
+    Its stars are about 500 million years old, older than the first dinosaurs. It has more stars than the other two clusters in Auriga.
 - slug: m42
   ids: [M42, M43]
   name: Orion Nebula
@@ -237,6 +272,8 @@
     About 700 baby stars are being born inside it right now.
     It is lit up by four hot stars in the middle called the Trapezium, and they are so bright they make the whole cloud glow.
     Look for the bright middle with the four stars, and the bird-wing shape of the cloud around it.
+  more: >-
+    It is about 24 light-years wide, so big that our whole solar system would be a tiny speck inside it. Lots of the stars in it have baby planet disks around them that might become planets someday.
 - slug: m44
   ids: [M44]
   name: Beehive Cluster
@@ -250,6 +287,8 @@
     People have known about it for thousands of years because you can see it as a fuzzy cloud with just your eyes.
     Scientists have found planets going around some of its stars.
     Look for the bright stars in the middle, and pick which one you think is the queen bee.
+  more: >-
+    Galileo was one of the first people to look at it with a telescope, in 1610. He was surprised to see about 40 stars instead of just a fuzzy cloud.
 - slug: m45
   ids: [M45]
   name: Pleiades
@@ -263,6 +302,8 @@
     Stories from all over the world talk about these stars, and they are even on the Subaru car logo.
     The blue fog around them is a cloud of dust they are passing through, like headlights in fog.
     Look for the bright blue stars and the wispy blue streaks around them.
+  more: >-
+    You can see about six or seven of the stars with just your eyes, but there are more than 1,000 in the family. They are only about 100 million years old, so the dinosaurs got to see them being born.
 - slug: m46
   ids: [M46]
   name: M46 Star Cluster
@@ -276,6 +317,8 @@
     Inside it is a surprise: a tiny smoke ring from a dying star, called NGC 2438.
     The smoke ring is not really part of the cluster. It is just in front of it, like a photobomber in a family picture.
     Look for the little ring near the top edge of the cluster.
+  more: >-
+    It is about 300 million years old, which is older than the dinosaurs. It is about as big as the full Moon in our sky.
 - slug: m51
   ids: [M51]
   name: Whirlpool Galaxy
@@ -289,6 +332,8 @@
     It was the very first galaxy where people noticed spiral arms, back in 1845.
     It is tugging on a smaller galaxy at the end of one arm, like two kids holding hands and spinning.
     Look for the big swirl and the little galaxy holding on to the end of its arm.
+  more: >-
+    Its little partner galaxy is called NGC 5195. In 2005 and 2011, stars blew up in the Whirlpool, and people saw them from Earth.
 - slug: m52
   ids: [M52]
   name: M52 Star Cluster
@@ -302,6 +347,8 @@
     It sits right next to the Bubble Nebula in our sky.
     Its stars are only about 50 million years old, which is young for stars, but they are still older than the last dinosaurs.
     Look for the bright yellow-orange star on one side of the cluster.
+  more: >-
+    Its stars are packed close together, like kids squeezed into a minivan. It is in Cassiopeia, the queen sitting on her throne, which looks like a big W in the sky.
 - slug: m57
   ids: [M57]
   name: Ring Nebula
@@ -315,6 +362,8 @@
     It looks like a donut floating in space, which makes it one of the most famous things in the sky.
     It is not really a flat ring. It is more like a tube we are looking straight down, like looking through a paper towel roll.
     Look for the tiny colorful donut. It is small in our pictures, so look closely.
+  more: >-
+    The star in the middle is a white dwarf, a tiny hot leftover about the size of Earth. Over thousands of years, the ring will fade away and disappear.
 - slug: m63
   ids: [M63]
   name: Sunflower Galaxy
@@ -328,6 +377,8 @@
     It got its name because its arms look like the seeds and petals of a sunflower.
     It has faint loops of stars around it, crumbs left over from a small galaxy it gobbled up long ago.
     Look for the bright yellow middle and the bumpy, petal-like edges.
+  more: >-
+    Its spiral arms are about 98,000 light-years across, about the same size as our Milky Way. It was the 63rd object on Messier's list, found in 1779 by his friend Pierre Méchain.
 - slug: m64
   ids: [M64]
   name: Black Eye Galaxy
@@ -341,6 +392,8 @@
     The black eye is really a big dark band of dust in front of its bright middle.
     Its inside and outside spin in opposite directions, like two merry-go-rounds going different ways!
     Look for the dark smudge right next to the bright center.
+  more: >-
+    Some people call it the Sleeping Beauty Galaxy, because the dark spot looks like a closed eye. Long ago it probably swallowed a small galaxy, which is why its middle spins backward.
 - slug: m65
   ids: [M65, M66]
   name: Leo Triplet
@@ -354,6 +407,8 @@
     Two of them are M65 and M66, and the third one is nicknamed the Hamburger Galaxy!
     They pull on each other with gravity, which made the Hamburger a little bent and puffy.
     Look for the three galaxies, and decide if the one on its side looks like a hamburger to you.
+  more: >-
+    Together they make one of the most famous galaxy group pictures in the whole sky. M66 is the brightest of the three, and it is a little lopsided from all the tugging.
 - slug: m74
   ids: [M74]
   name: Phantom Galaxy
@@ -367,6 +422,8 @@
     It is called the Phantom because it is faint and hard to find, like a ghost.
     It is about the same size as our Milky Way, so it shows what our home might look like from far away.
     Look for the two long, neat spiral arms with pink dots of new stars.
+  more: >-
+    In 2022 the James Webb Space Telescope took a famous picture of it showing glowing dust bubbles. Its arms are full of pink star nurseries and blue young star clusters.
 - slug: m78
   ids: [M78]
   name: M78 Nebula
@@ -380,6 +437,8 @@
     It is the brightest cloud of its kind in the whole sky.
     Some people think it looks like a ghost, and some think it looks like a little bird.
     Look for the blue glow around two stars, and the dark dusty swirls around it.
+  more: >-
+    Inside the dust, scientists have found about 45 baby stars that are still forming. One of them, McNeil's Nebula, suddenly got bright in 2004, like a light switching on.
 - slug: m81
   ids: [M81, M82]
   name: Bode's and Cigar Galaxies
@@ -393,6 +452,8 @@
     Bode's is a pretty spiral, and the Cigar is a skinny galaxy we see from the side.
     The Cigar Galaxy makes new stars ten times faster than our galaxy, and it blasts red gas out of its middle like a giant sneeze.
     Look for the round spiral and the skinny cigar with red streaks coming out of it.
+  more: >-
+    Bode's Galaxy is named after Johann Bode, who found it in 1774. The two galaxies passed close to each other millions of years ago, and that crash is why the Cigar is so busy making stars.
 - slug: m84
   ids: [M84, M86]
   name: Markarian's Chain
@@ -406,6 +467,8 @@
     They belong to a huge family of more than 1,000 galaxies called the Virgo Cluster.
     Two galaxies in the chain look like a pair of eyes, so people call them "The Eyes."
     Look for the fuzzy blobs lined up like beads on a necklace, and try to find the eyes.
+  more: >-
+    It was named after Benjamin Markarian, who noticed that many of the galaxies move together. There are probably thousands of galaxies in that part of the sky, most too faint for us to see.
 - slug: m92
   ids: [M92]
   name: M92 Star Cluster
@@ -419,6 +482,8 @@
     It is one of the oldest things in our galaxy, about 13 billion years old.
     Its stars are so old they are made almost entirely of hydrogen and helium, the very first ingredients in the universe.
     Look for the bright round middle that fades into a fuzzy halo.
+  more: >-
+    In about 12,000 years, Earth's slow wobble will put M92 near the North Star's spot in the sky. It is a little smaller than M13 next door, but just as old and pretty.
 - slug: m97
   ids: [M97, M108]
   name: Owl Nebula and Surfboard Galaxy
@@ -432,6 +497,8 @@
     The Owl got its name from two dark spots that look like big owl eyes.
     They just happen to line up in our sky, like a bird in your backyard lining up with a mountain far away.
     Look for the round owl face with two eyes, and the long surfboard nearby.
+  more: >-
+    The Owl is about 8,000 years old, which is young for a nebula. M108 is a galaxy like ours, filled with dark dust and pink star nurseries.
 - slug: m101
   ids: [M101]
   name: Pinwheel Galaxy
@@ -445,6 +512,8 @@
     It is almost twice as wide as our Milky Way.
     In 2011 and again in 2023 a star exploded in it, and people could see the explosions with backyard telescopes.
     Look for the lopsided spiral arms with lots of pink and blue spots.
+  more: >-
+    It has more than a trillion stars. Its arms are full of giant pink star nurseries, some much bigger than the Orion Nebula.
 - slug: m104
   ids: [M104]
   name: Sombrero Galaxy
@@ -458,6 +527,8 @@
     The brim of the hat is a dark ring of dust that goes all the way around.
     In the middle is a black hole that is about a billion times heavier than our Sun.
     Look for the bright puffy middle and the dark stripe across it. It is small in our scope, so look closely.
+  more: >-
+    It is about 50,000 light-years wide, half as wide as our Milky Way. It has about 2,000 balls of stars around it, way more than the 150 or so around our galaxy.
 - slug: m106
   ids: [M106]
   name: M106 Galaxy
@@ -471,6 +542,8 @@
     Besides its two normal arms, it has two extra arms of glowing gas.
     Those extra arms come from a hungry black hole in its middle that gobbles up stuff and burps out energy.
     Look for the long bright middle and the faint spiral arms around it.
+  more: >-
+    Its black hole is about 40 million times heavier than our Sun. Scientists used it to measure how far away galaxies are, because it gives off special radio beams like a lighthouse.
 - slug: ngc7635
   ids: [NGC 7635]
   name: Bubble Nebula
@@ -484,6 +557,8 @@
     The star is about 40 times heavier than our Sun and blows a wind so strong it pushes the gas out into a bubble.
     The bubble is about 7 light-years wide, wider than the distance from our Sun to the next closest star.
     Look for the round bubble with a bright star inside, a little off to one side.
+  more: >-
+    The Bubble is still growing, pushed by the star's wind at about 7 million kilometers an hour. The star is about 4 million years old and will blow up as a supernova in a few million years.
 - slug: ngc281
   ids: [NGC 281]
   name: Pacman Nebula
@@ -497,6 +572,8 @@
     Dark dust makes the open mouth, and it looks like it is about to gobble up some stars.
     Inside it, new stars are being born, and a group of bright young stars lights it up.
     Look for the round shape with a wedge-shaped mouth, and imagine it saying "waka waka."
+  more: >-
+    The Pac-Man shape is about 48 light-years across. Inside there are dark spots called Bok globules, tiny dust cocoons where new stars are forming.
 - slug: ngc1499
   ids: [NGC 1499]
   name: California Nebula
@@ -510,6 +587,8 @@
     It is about 100 light-years long, and in our sky it stretches five times wider than the full Moon.
     One very hot star, Menkib, makes it glow, like a giant space lightbulb.
     Look for the long red shape and see if you can find where Los Angeles would be.
+  more: >-
+    Even though it is so big, it is very faint, and you can't see it with just your eyes. It was discovered in 1884 by Edward Barnard, who loved finding dark and faint things in the sky.
 - slug: ic1805
   ids: [IC 1805]
   name: Heart Nebula
@@ -523,6 +602,8 @@
     A group of young stars in the middle blows out wind and light that carves the heart shape, like a hair dryer on a pile of flour.
     It is right next to the Soul Nebula, so together they are called Heart and Soul.
     Look for the heart shape and a bright little knot near one edge that looks like a fish head.
+  more: >-
+    The gas glows red because the star light makes hydrogen gas shine, like a neon sign. The middle star cluster is called Melotte 15.
 - slug: ic1848
   ids: [IC 1848]
   name: Soul Nebula
@@ -536,6 +617,8 @@
     Some people think it looks like a baby, so it is also called the Embryo Nebula.
     It is about 100 light-years wide, so light takes 100 years just to cross it.
     Look for the big round cloud and see if you can find a head and a body.
+  more: >-
+    It is next to the Heart, and both are in a part of our galaxy called the Perseus Arm. The stars inside it are just a few million years old.
 - slug: ngc869
   ids: [NGC 869, NGC 884]
   name: Double Cluster
@@ -549,6 +632,8 @@
     Each cluster has hundreds of stars, and you can see both with just your eyes on a dark night.
     Their stars are only about 13 million years old, which is like being a baby for a star.
     Look for the two groups of stars, and the orange giant stars sprinkled among the white ones.
+  more: >-
+    The two clusters are only a few hundred light-years apart in space. Ancient Greek astronomers knew about them, and they are part of the hero Perseus's sword.
 - slug: ic405
   ids: [IC 405]
   name: Flaming Star Nebula
@@ -562,6 +647,8 @@
     The star was kicked out of the Orion area a few million years ago and is still zooming through space.
     Right now it is crashing through this cloud and making it glow, like a flashlight running through a smoky room.
     Look for the flame-shaped red and blue clouds and the bright star in the middle.
+  more: >-
+    The runaway star is called AE Aurigae, and it is moving at about 150 kilometers a second. Because it is moving so fast, the nebula's shape changes over thousands of years.
 - slug: ic434
   ids: [IC 434, NGC 2024]
   name: Horsehead and Flame Nebulas
@@ -575,6 +662,8 @@
     The horse's head is about 3 light-years tall. That is one really, really big horse.
     Right next to it is the Flame Nebula, which looks like a campfire, and Alnitak, a bright star in Orion's belt.
     Look for the dark horse head sticking up from the red glow, and the orange flame nearby.
+  more: >-
+    The Horsehead was first seen in a photograph in 1888 by Williamina Fleming, who worked at Harvard. The dark dust in the horse's head will someday become new stars.
 - slug: ngc2237
   ids: [NGC 2237]
   name: Rosette Nebula
@@ -588,6 +677,8 @@
     The hole in the middle was blown out by a group of hot young stars.
     It looks bigger than five full Moons in our sky, but it is too faint to see with just your eyes.
     Look for the round red flower with a hole in the middle, and the bright stars inside.
+  more: >-
+    The flower is about 130 light-years wide, enough to hold millions of solar systems. The star cluster in its middle is called NGC 2244, and its stars are only a few million years old.
 - slug: ngc2264
   ids: [NGC 2264]
   name: Christmas Tree Cluster and Cone Nebula
@@ -601,6 +692,8 @@
     The bright stars are the lights on the tree, and the dark Cone is the point at the top.
     Nearby is a fuzzy patch called the Fox Fur Nebula because it looks like fox fur.
     Look for the tree shape. Hint: in a lot of pictures the tree is upside down!
+  more: >-
+    The brightest star in the tree is called S Monocerotis, and it is thousands of times brighter than our Sun. The Cone Nebula is about 7 light-years long, so it is one giant ice cream cone.
 - slug: ic443
   ids: [IC 443]
   name: Jellyfish Nebula
@@ -614,6 +707,8 @@
     The explosion happened thousands of years ago, and its leftovers are still spreading out.
     It sits right next to two bright stars in Gemini, like a jellyfish floating past two buoys.
     Look for the round top with long wispy tentacles hanging down.
+  more: >-
+    In the middle of it is a spinning neutron star, a leftover of the explosion that is only about 20 kilometers wide. It is crashing into nearby gas clouds, which makes it glow.
 - slug: ic342
   ids: [IC 342]
   name: Hidden Galaxy
@@ -627,6 +722,8 @@
     If the dust were not in the way, it would be one of the brightest galaxies in our sky.
     It is basically a galaxy playing hide-and-seek, and it is really good at it.
     Look for faint spiral arms behind lots and lots of stars.
+  more: >-
+    It is one of the closest spiral galaxies to us. It has a huge star nursery in its middle making lots of new stars.
 - slug: ngc2403
   ids: [NGC 2403]
   name: NGC 2403 Galaxy
@@ -640,6 +737,8 @@
     It is part of the same galaxy family as Bode's and the Cigar Galaxies.
     Its pink spots are giant star nurseries, each one making thousands of new stars.
     Look for the loose, patchy spiral arms with pink dots.
+  more: >-
+    It was discovered by William Herschel in 1788. In 2004 a star exploded in it, and amateur astronomers could see the explosion.
 - slug: ngc2359
   ids: [NGC 2359]
   name: Thor's Helmet
@@ -653,6 +752,8 @@
     A super hot, heavy star in the middle blows out a strong wind that made the bubble.
     That star is so heavy it will probably explode as a supernova someday.
     Look for the round helmet in the middle and the two wings sticking out.
+  more: >-
+    The star in the middle is called a Wolf-Rayet star, which means it is super hot and losing its outside layers. The helmet is about 30 light-years wide.
 - slug: ngc4565
   ids: [NGC 4565]
   name: Needle Galaxy
@@ -666,6 +767,8 @@
     If aliens looked at our Milky Way from the side, it would look a lot like this.
     A dark line of dust runs all the way down the middle, like the stripe on a skunk.
     Look for the long thin needle with a little bump in the middle.
+  more: >-
+    It is about 100,000 light-years wide, about the same size as the Milky Way. People sometimes call it Berenice's Hair Clip, because it is in the constellation of Queen Berenice's hair.
 - slug: ngc7023
   ids: [NGC 7023]
   name: Iris Nebula
@@ -679,6 +782,8 @@
     It is named after the iris flower because it looks like it has petals.
     The blue color is starlight bouncing off dust, for the same reason our sky is blue.
     Look for the blue flower in the middle and the dark dusty clouds all around it.
+  more: >-
+    The star lighting it up is about 10 times heavier than our Sun. The dark clouds around it are full of cold dust where new stars might be born.
 - slug: ngc6946
   ids: [NGC 6946]
   name: Fireworks Galaxy
@@ -692,6 +797,8 @@
     Ten stars have exploded in it in about the last 100 years, way more than in our galaxy.
     That is why people call it the Fireworks Galaxy. Boom!
     Look for the face-on spiral with pink and blue spots, and lots of our own stars in front of it.
+  more: >-
+    It is right on the line between two constellations, Cepheus and Cygnus. It has lots of new stars, which is why it is full of blue and pink colors.
 - slug: ngc6888
   ids: [NGC 6888]
   name: Crescent Nebula
@@ -705,6 +812,8 @@
     People say it looks like a crescent Moon, a brain, or even a cauliflower.
     The star in the middle is blowing itself apart little by little, and someday it will explode.
     Look for the curved shape and the wispy red and blue clouds.
+  more: >-
+    The star in the middle is a Wolf-Rayet star, which is shedding its outside layers. It blows a wind that is crashing into the gas it already pushed out earlier.
 - slug: ic1396
   ids: [IC 1396]
   name: Elephant's Trunk Nebula
@@ -718,6 +827,8 @@
     It is part of a much bigger glowing cloud where stars are being born.
     The trunk is about 20 light-years long. That is one giant elephant!
     Look for the dark curly trunk poking into the glowing cloud.
+  more: >-
+    The trunk is full of baby stars, still hidden in the dust. A big, bright star called Herschel's Garnet Star is nearby, and it is one of the reddest stars you can see with your eyes.
 - slug: ngc7000
   ids: [NGC 7000]
   name: North America and Pelican Nebulas
@@ -731,6 +842,8 @@
     Dark dust in front of the glow makes the shapes, like the Gulf of Mexico.
     It is so big that it looks about four full Moons wide.
     Look for Florida and Mexico, and see if you can find the pelican next door.
+  more: >-
+    It is lit up by a hot star hiding behind the dust, so astronomers took a long time to find it. You can see it with binoculars on a very dark night.
 - slug: ngc6960
   ids: [NGC 6960, NGC 6992]
   name: Veil Nebula
@@ -744,6 +857,8 @@
     It looks like long, thin, colorful strings, like a veil or a spider web.
     The whole thing is six times wider than the full Moon, so we photograph it in pieces.
     Look for the wispy, twisty strings of red and blue, and find the part called the Witch's Broom.
+  more: >-
+    The part near the bright star 52 Cygni is called the Witch's Broom. The whole cloud is about 110 light-years wide and still slowly spreading out.
 - slug: ngc7293
   ids: [NGC 7293]
   name: Helix Nebula
@@ -757,6 +872,8 @@
     People call it the Eye of God, or the Eye of Sauron from the Lord of the Rings.
     It is so wide that it looks about half as big as the full Moon.
     Look for the big eye with a blue middle and a red ring around it. It sits low in our sky, so it needs a clear view to the south.
+  more: >-
+    The middle star is a white dwarf, which is a tiny, very hot dead star. The Helix is about 2.5 light-years wide.
 - slug: ngc7331
   ids: [NGC 7331]
   name: NGC 7331 and Stephan's Quintet
@@ -770,6 +887,8 @@
     Nearby in the sky is Stephan's Quintet, five galaxies about 290 million light-years away, seven times farther.
     Four of the five galaxies are crashing into each other in a slow-motion bumper car game.
     Look for the big tilted spiral, then hunt for the tiny group of five.
+  more: >-
+    Stephan's Quintet was the first compact group of galaxies ever found, in 1877. One of the five galaxies is much closer to us and is just photobombing the group.
 - slug: ngc7380
   ids: [NGC 7380]
   name: Wizard Nebula
@@ -783,6 +902,8 @@
     A group of young stars in the middle lights it up and blows dark pillars into its edges.
     It was discovered in 1787 by Caroline Herschel, one of the first women astronomers. She found it with her brother's telescope.
     Look for the wizard's pointy hat and long robe in the glowing cloud.
+  more: >-
+    It is about 100 light-years wide. Its stars are only a few million years old and are still making the cloud glow.
 - slug: sh2-155
   ids: [Sh2-155]
   name: Cave Nebula
@@ -796,6 +917,8 @@
     The cave is really a dark wall of dust that blocks the glow behind it.
     One hot young star lights up the whole thing, like a lantern at a cave entrance.
     Look for the dark cave mouth at the edge of the bright glow.
+  more: >-
+    It is part of a bigger cloud called Cepheus B, where new stars are still being born. Some people call it the Ghost of Cepheus because it looks spooky.
 - slug: ngc891
   ids: [NGC 891]
   name: NGC 891 Galaxy
@@ -809,3 +932,5 @@
     It is so much like our Milky Way that it is like looking at our own galaxy in a mirror.
     Its dust lane is fluffy, with little dust towers sticking up out of it like popcorn.
     Look for the thin line with a dark stripe down the middle.
+  more: >-
+    It is about 100,000 light-years wide, about the same size as our Milky Way. In 1986 a star blew up in it, and people could see it from Earth.

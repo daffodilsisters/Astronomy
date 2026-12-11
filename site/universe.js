@@ -44,6 +44,7 @@
   else banner.innerHTML = `<b>${icon} The Moon is ${age < P / 2 ? "growing" : "shrinking"}.</b> ${age < P / 2 ? `Dark-sky targets are best in the early evening, until about ${fmt(new Date(now + (P / 2 - age) * DAY))}.` : "Dark-sky targets get better every night this week."}`;
 
   // cards
+  const blurb = o => { if (!o.more) return o.text; const k = o.text.indexOf("Look for"); return k < 0 ? o.text + " " + o.more : o.text.slice(0, k) + o.more + " " + o.text.slice(k); };
   const picks = new Set(JSON.parse(localStorage.getItem("ou-picks") || "[]"));
   const deck = document.getElementById("deck"), jump = document.getElementById("jump");
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -60,7 +61,7 @@
       <button class="heart${picks.has(o.slug) ? " on" : ""}" data-slug="${o.slug}" aria-label="We want this one!">♥</button>
     </div>
     <p class="ou-kind">${esc(o.kind)} in ${esc(o.con)} · <span class="moon-tag ${o.moon}">${o.moon === "dark" ? "🌑 Needs a dark, moonless night" : "🌕 OK with the Moon"}</span></p>
-    <p class="ou-blurb">${esc(o.text)}</p>
+    <p class="ou-blurb">${esc(blurb(o))}</p>
     ${o.got ? `<p class="ou-mine"><a href="${o.link}">⭐ See our picture and drawings →</a></p>` : `<p class="ou-credit">Picture: ${o.credit}</p>`}
   </div>
 </section>`).join("");
