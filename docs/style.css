@@ -1,20 +1,23 @@
 :root {
-  --night: #0b1426;
-  --night-2: #13203a;
-  --line: #24345a;
-  --daffodil: #f5c842;
-  --petal: #fbf3d5;
-  --muted: #9aa8c4;
+  --orchid: #9a4eae;           /* Classic Orchid page background (Henry's pick, 2026-12-12) */
+  --night: #9a4eae;
+  --night-2: #3b1a4a;          /* deep plum boxes, so text and photos stay easy to read */
+  --line: #c58fd6;
+  --daffodil: #f5c842;         /* flowers, borders and headings inside the dark boxes */
+  --gold-text: #fff0b3;        /* pale gold for links/labels sitting right on the orchid */
+  --petal: #fffaf0;
+  --muted: #f3e6f7;
+  --serif: "EB Garamond", Garamond, "Adobe Garamond Pro", "Garamond Premier Pro", Georgia, serif;
 }
 * { box-sizing: border-box; }
-html { background: var(--night); }
+html { background: var(--orchid); font-size: 18px; }  /* Garamond runs small; lift the rem-sized labels */
 body {
   margin: 0;
-  background: radial-gradient(ellipse at top, #16264a 0%, var(--night) 60%) fixed;
+  background: var(--orchid);
   color: var(--petal);
-  font: 17px/1.6 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font: 19px/1.55 var(--serif);
 }
-a { color: var(--daffodil); }
+a { color: var(--gold-text); }
 img { max-width: 100%; display: block; }
 
 .site-header { max-width: 1080px; margin: 0 auto; padding: 24px 20px; }
@@ -35,14 +38,14 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
 .obj:hover .daff { transform: scale(1.35) rotate(15deg); }
 .tip {
   position: absolute; width: 190px; pointer-events: none;
-  background: rgba(11, 20, 38, 0.95); border: 1px solid var(--daffodil);
-  border-radius: 8px; padding: 8px; font: 0.85rem system-ui, sans-serif;
+  background: rgba(59, 26, 74, 0.96); border: 1px solid var(--daffodil);
+  border-radius: 8px; padding: 8px; font: 0.85rem var(--serif);
 }
 .tip img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; margin-bottom: 6px; }
 .tip strong { display: block; color: var(--petal); }
 .tip span { color: var(--muted); }
 .solar { position: absolute; right: 16px; bottom: 14px; display: flex; gap: 12px; }
-.solar a { text-decoration: none; text-align: center; font: 0.8rem system-ui, sans-serif; }
+.solar a { text-decoration: none; text-align: center; font: 0.8rem var(--serif); }
 .solar img {
   width: 104px; height: 104px; object-fit: cover; border-radius: 50%;
   border: 2px solid var(--line); transition: border-color 0.2s;
@@ -62,18 +65,18 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
 .card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #050a14; }
 .card-text { padding: 12px 14px 14px; }
 .card-text h3 { font-size: 1.1rem; margin: 0 0 2px; font-weight: normal; }
-.card-text p { margin: 0; color: var(--muted); font: 0.82rem system-ui, sans-serif; }
+.card-text p { margin: 0; color: var(--muted); font: 0.82rem var(--serif); }
 
 /* Object page */
 .object { max-width: 880px; margin: 10px auto 0; }
 .kind {
-  color: var(--daffodil); font: 0.82rem system-ui, sans-serif;
+  color: var(--daffodil); font: 0.82rem var(--serif);
   text-transform: uppercase; letter-spacing: 0.08em; margin: 0;
 }
 .object h1 { font-size: 2.4rem; font-weight: normal; margin: 0 0 8px; }
 .intro-text { color: var(--muted); margin-bottom: 10px; }
 .night { border-top: 1px solid var(--line); padding-top: 26px; margin-top: 26px; }
-.date { color: var(--muted); font: 0.85rem system-ui, sans-serif; margin: 0 0 14px; }
+.date { color: var(--muted); font: 0.85rem var(--serif); margin: 0 0 14px; }
 figure { margin: 0 0 22px; }
 figure img { width: 100%; border-radius: 8px; }
 .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
@@ -89,10 +92,10 @@ figure img { width: 100%; border-radius: 8px; }
 }
 .learned h3 { margin: 0 0 6px; font-weight: normal; color: var(--daffodil); }
 .learned p { margin: 0 0 0.5em; }
-.back { margin-top: 40px; font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.back { margin-top: 40px; font-family: var(--serif); font-size: 0.9rem; }
 
 .site-footer {
-  text-align: center; color: var(--muted); font: 0.8rem system-ui, sans-serif;
+  text-align: center; color: var(--muted); font: 0.8rem var(--serif);
   padding: 30px 20px 40px; border-top: 1px solid var(--line);
 }
 
@@ -107,13 +110,13 @@ figure img { width: 100%; border-radius: 8px; }
 .pending {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
   aspect-ratio: 16 / 7; margin: 0 0 22px; border-radius: 8px;
-  border: 1px dashed var(--line); background: rgba(19, 32, 58, 0.6); text-align: center;
+  border: 1px dashed var(--line); background: rgba(59, 26, 74, 0.6); text-align: center;
 }
 .pending .flower { font-size: 2rem; opacity: 0.7; }
 .pending strong { font-weight: normal; font-size: 1.3rem; }
-.pending span:last-child { color: var(--muted); font: 0.85rem system-ui, sans-serif; }
+.pending span:last-child { color: var(--muted); font: 0.85rem var(--serif); }
 .credit {
-  color: var(--muted); font: 0.72rem/1.5 system-ui, sans-serif;
+  color: var(--muted); font: 0.72rem/1.5 var(--serif);
   margin: 8px 2px 46px;
 }
 .credit a { color: var(--muted); }
@@ -132,17 +135,17 @@ figure img { width: 100%; border-radius: 8px; }
   aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center;
   border: 1px dashed var(--line); border-radius: 6px; text-align: center; font-size: 0.95rem;
 }
-.soon span { color: var(--muted); font: 0.75rem system-ui, sans-serif; }
+.soon span { color: var(--muted); font: 0.75rem var(--serif); }
 @media (max-width: 640px) { .about { grid-template-columns: 1fr; } }
 .capture {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 18px;
   margin: 22px 0 0; padding: 16px 18px; border-top: 1px solid var(--line);
 }
 .capture dt {
-  color: var(--daffodil); font: 600 0.7rem system-ui, sans-serif;
+  color: var(--daffodil); font: 600 0.7rem var(--serif);
   text-transform: uppercase; letter-spacing: 0.1em;
 }
-.capture dd { margin: 3px 0 0; font: 0.92rem system-ui, sans-serif; }
+.capture dd { margin: 3px 0 0; font: 0.92rem var(--serif); }
 @media (min-width: 800px) { .capture { grid-template-columns: repeat(6, 1fr); } }
 
 /* Astronomy Basics: wide, short box on the home page, and the page itself */
@@ -159,7 +162,7 @@ figure img { width: 100%; border-radius: 8px; }
 .basics h2 { font-weight: normal; color: var(--daffodil); margin: 40px 0 12px; }
 .basics strong { color: var(--daffodil); font-weight: normal; }
 .basics li { margin-bottom: 0.5em; }
-.basics .shot { display: block; font: 0.85rem system-ui, sans-serif; color: #c9d1e0; margin-top: 2px; }
+.basics .shot { display: block; font: 0.85rem var(--serif); color: #c9d1e0; margin-top: 2px; }
 .b-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
 .b-row .b-box { margin-bottom: 0; }
 .b-box {
@@ -175,7 +178,7 @@ figure img { width: 100%; border-radius: 8px; }
 .obj .frame-bg { fill: #050a14; }
 .obj .frame { fill: none; stroke: #c99a3a; stroke-width: 1.6; transition: stroke 0.2s; }
 .obj .frame-empty { fill: var(--daffodil); opacity: 0.5; font-size: 30px; text-anchor: middle; }
-.obj .label { fill: #fff; font: 15px system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: #000; stroke-width: 3px; }
+.obj .label { fill: #fff; font: 15px var(--serif); text-anchor: middle; paint-order: stroke; stroke: #000; stroke-width: 3px; }
 .obj:hover .frame, .obj.hi .frame { stroke: var(--daffodil); stroke-width: 3; }
 .obj { transition: opacity 0.25s; }
 .skymap.filtering .obj:not(.hi) { opacity: 0.12; }
@@ -185,12 +188,12 @@ figure img { width: 100%; border-radius: 8px; }
   border-radius: 10px; background: var(--night-2);
 }
 .legend-title {
-  flex-basis: 100%; text-align: center; text-indent: 0.18em; margin: 0; line-height: 1.4; color: var(--muted); font: 0.7rem system-ui, sans-serif;
+  flex-basis: 100%; text-align: center; text-indent: 0.18em; margin: 0; line-height: 1.4; color: var(--muted); font: 0.7rem var(--serif);
   text-transform: uppercase; letter-spacing: 0.18em;
 }
 .leg {
   display: flex; align-items: center; gap: 6px; padding: 1px 6px; line-height: 1.4; border-radius: 6px;
-  text-decoration: none; color: var(--petal); font: 0.92rem system-ui, sans-serif;
+  text-decoration: none; color: var(--petal); font: 0.92rem var(--serif);
   transition: background 0.2s;
 }
 .leg:hover, .leg:focus { background: rgba(245, 200, 66, 0.1); outline: none; }
@@ -221,7 +224,7 @@ figure img { width: 100%; border-radius: 8px; }
 
 /* Our Universe: link box on the home page */
 .ou-link { display: block; margin: 0 0 34px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none;
-  background: linear-gradient(120deg, #1d1a4a, #13203a 55%, #2a1838); }
+  background: linear-gradient(120deg, #2a1240, #3b1a4a 55%, #4a1f52); }
 .ou-link:hover { border-color: var(--daffodil); }
 .ou-link h3 { margin: 0 0 4px; font-weight: normal; font-size: 1.5rem; color: #fff; }
 .ou-link p { margin: 0; color: var(--muted); }
@@ -231,13 +234,13 @@ body.ou { overflow: hidden; }
 body.ou .site-header, body.ou .site-footer { display: none; }
 body.ou main { max-width: none; padding: 0; }
 .ou-wrap { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
-.ou-top { display: flex; align-items: center; gap: 12px; padding: 10px 16px; flex-wrap: wrap; font: 15px system-ui, sans-serif; }
+.ou-top { display: flex; align-items: center; gap: 12px; padding: 10px 16px; flex-wrap: wrap; font: 15px var(--serif); }
 .ou-top .home { text-decoration: none; white-space: nowrap; }
-.ou-top h1 { margin: 0; font: normal 1.35rem Georgia, serif; white-space: nowrap; }
+.ou-top h1 { margin: 0; font: normal 1.35rem var(--serif); white-space: nowrap; }
 #moon { flex: 1 1 320px; background: var(--night-2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; color: var(--muted); }
 #moon b { color: var(--petal); font-weight: 600; }
 .ou-filter { display: flex; gap: 6px; }
-.ou-filter button { font: 15px system-ui, sans-serif; background: var(--night-2); color: var(--petal); border: 1px solid var(--line); border-radius: 20px; padding: 6px 12px; cursor: pointer; }
+.ou-filter button { font: 15px var(--serif); background: var(--night-2); color: var(--petal); border: 1px solid var(--line); border-radius: 20px; padding: 6px 12px; cursor: pointer; }
 .ou-filter button.on { background: var(--daffodil); color: #1a1400; border-color: var(--daffodil); }
 #deck { flex: 1; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 #deck::-webkit-scrollbar { display: none; }
@@ -251,14 +254,14 @@ body.ou main { max-width: none; padding: 0; }
 .ou-id { color: var(--daffodil); }
 .heart { font-size: 1.9rem; line-height: 1; background: none; border: 2px solid var(--line); color: var(--line); border-radius: 50%; width: 52px; height: 52px; cursor: pointer; flex: none; }
 .heart.on { color: #ff4f8b; border-color: #ff4f8b; background: rgba(255, 79, 139, 0.12); }
-.ou-kind { margin: 4px 0 8px; color: var(--muted); font: 15px system-ui, sans-serif; }
+.ou-kind { margin: 4px 0 8px; color: var(--muted); font: 15px var(--serif); }
 .moon-tag { white-space: nowrap; color: var(--petal); }
 .moon-tag.dark { color: #b9c7ff; }
 .ou-blurb { margin: 0 0 8px; font-size: 1.08rem; line-height: 1.48; }
-.ou-credit { margin: 0; color: var(--muted); font: 12px system-ui, sans-serif; }
+.ou-credit { margin: 0; color: var(--muted); font: 12px var(--serif); }
 .ou-credit a { color: var(--muted); }
-.ou-mine { margin: 0; font: 16px system-ui, sans-serif; }
-.sticker { position: absolute; top: -10px; display: flex; flex-direction: column; align-items: center; text-decoration: none; font: 700 13px system-ui, sans-serif; filter: drop-shadow(0 3px 4px rgba(0,0,0,.6)); transform: rotate(-8deg); }
+.ou-mine { margin: 0; font: 16px var(--serif); }
+.sticker { position: absolute; top: -10px; display: flex; flex-direction: column; align-items: center; text-decoration: none; font: 700 13px var(--serif); filter: drop-shadow(0 3px 4px rgba(0,0,0,.6)); transform: rotate(-8deg); }
 .sticker span { margin-top: -6px; background: #fff; color: #333; border-radius: 10px; padding: 2px 8px; }
 .sticker.star { left: -8px; }
 .sticker.star svg { width: 96px; height: 96px; }
@@ -270,8 +273,16 @@ body.ou main { max-width: none; padding: 0; }
 .ou-nav > button { flex: none; font-size: 1.4rem; width: 44px; height: 40px; border-radius: 10px; background: var(--night-2); color: var(--daffodil); border: 1px solid var(--line); cursor: pointer; }
 #jump { flex: 1; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 #jump::-webkit-scrollbar { display: none; }
-#jump a { flex: none; font: 14px system-ui, sans-serif; text-decoration: none; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; }
+#jump a { flex: none; font: 14px var(--serif); text-decoration: none; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; }
 #jump a.on { background: var(--daffodil); color: #1a1400; border-color: var(--daffodil); }
 #empty { margin: 40px auto; color: var(--muted); text-align: center; }
 @media (max-width: 700px) { .ou-top h1 { display: none; } .ou-head h2 { font-size: 1.35rem; } .ou-blurb { font-size: 1.02rem; } .sticker.star svg { width: 70px; height: 70px; } .sticker.uni i { width: 62px; height: 62px; font-size: 34px; } }
-.ou-soon { width: 100%; height: 100%; border-radius: 12px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); font: 1.3rem Georgia, serif; background: radial-gradient(circle at 30% 40%, #1d2b52, #000 70%); }
+.ou-soon { width: 100%; height: 100%; border-radius: 12px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); font: 1.3rem var(--serif); background: radial-gradient(circle at 30% 40%, #4a1f5c, #000 70%); }
+
+/* Classic Orchid background: text that sits directly on the orchid uses pale gold / near-white
+   so it stays readable; inside the dark plum boxes the regular daffodil yellow is kept. */
+.kind, .category .kind a, .capture dt, .how-made h3, .learned h3, .basics h2, .basics strong { color: var(--gold-text); }
+.box-link, .b-box strong, .about-box h3, .b-box.linked::before { color: var(--daffodil); }
+.learned { background: rgba(59, 26, 74, 0.35); }
+.basics .shot, .sub-desc { color: #f6ecfa; }
+.site-footer { color: #f6ecfa; }
