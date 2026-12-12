@@ -1,7 +1,11 @@
 :root {
   --orchid: #9a4eae;           /* Classic Orchid page background (Henry's pick, 2026-12-12) */
   --night: #9a4eae;
-  --night-2: #3b1a4a;          /* deep plum boxes, so text and photos stay easy to read */
+  --night-2: #f6f0e6;          /* cream boxes and cards (Henry's pick, 2026-12-12) */
+  --ink: #2a1b3d;              /* dark plum text inside the cream boxes */
+  --ink-muted: #5a4a6a;
+  --accent: #7a3a8c;           /* headings and links inside the cream boxes */
+  --gold-deep: #a87a00;        /* daffodil glyphs on cream */
   --line: #c58fd6;
   --daffodil: #f5c842;         /* flowers, borders and headings inside the dark boxes */
   --gold-text: #fff0b3;        /* pale gold for links/labels sitting right on the orchid */
@@ -282,7 +286,18 @@ body.ou main { max-width: none; padding: 0; }
 /* Classic Orchid background: text that sits directly on the orchid uses pale gold / near-white
    so it stays readable; inside the dark plum boxes the regular daffodil yellow is kept. */
 .kind, .category .kind a, .capture dt, .how-made h3, .learned h3, .basics h2, .basics strong { color: var(--gold-text); }
-.box-link, .b-box strong, .about-box h3, .b-box.linked::before { color: var(--daffodil); }
-.learned { background: rgba(59, 26, 74, 0.35); }
 .basics .shot, .sub-desc { color: #f6ecfa; }
 .site-footer { color: #f6ecfa; }
+
+/* Cream boxes and cards: dark plum text, deeper orchid for headings and links */
+.card, .side, .about-box, .b-box, .legend, #moon, .ou-filter button, .ou-nav > button, .tip, .ou-link, .pending, .learned { color: var(--ink); }
+.ou-link { background: var(--night-2); }
+.learned { background: var(--night-2); border-color: var(--accent); }
+:is(.card, .side, .about-box, .b-box, .legend, #moon, .tip, .ou-link, .pending, .learned) a { color: var(--accent); }
+.card-text p, .tip span, .legend-title, .leg-count, .soon span, .pending span:last-child, #moon, .ou-link p, .basics .b-box .shot { color: var(--ink-muted); }
+.tip strong, #moon b, .leg, .basics-link h3, .ou-link h3 { color: var(--ink); }
+.about-box h3, .learned h3, .b-box strong, .box-link, .b-box.linked::before, .basics-link .arrow, .ou-nav > button { color: var(--accent); }
+.leg-flower, .pending .flower { color: var(--gold-deep); }
+.leg:hover, .leg:focus { background: rgba(122, 58, 140, 0.1); }
+.card:hover, .basics-link:hover, .b-box.linked:hover, .ou-link:hover { border-color: var(--accent); }
+.ou-filter button.on { color: #1a1400; }
