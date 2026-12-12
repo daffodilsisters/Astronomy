@@ -301,3 +301,31 @@ body.ou main { max-width: none; padding: 0; }
 .leg:hover, .leg:focus { background: rgba(122, 58, 140, 0.1); }
 .card:hover, .basics-link:hover, .b-box.linked:hover, .ou-link:hover { border-color: var(--accent); }
 .ou-filter button.on { color: #1a1400; }
+
+/* Standard text colours (Henry, 2026-12-12): orchid-purple headings, black body text.
+   Each page's content sits on a cream sheet so both stay readable; the orchid frames it. */
+:root { --body-text: #1a1a1a; --sheet: #fdfbf7; }
+body:not(.ou) main {
+  background: var(--sheet); border-radius: 16px; padding: 28px 32px 44px; margin-bottom: 36px;
+  --petal: var(--body-text); --muted: #3a3a3a; --gold-text: var(--accent); --ink: var(--body-text); --ink-muted: #3a3a3a;
+  color: var(--body-text);
+}
+@media (max-width: 640px) { body:not(.ou) main { padding: 18px 14px 30px; border-radius: 10px; } }
+main h1, main h2, main h3, .section-title, .card-text h3, .basics-link h3, .ou-link h3,
+.basics h2, .category .sub h2, .about-box h3, .learned h3, .how-made h3, .ou-head h2, .ou-id { color: var(--accent); }
+.basics, .sub-desc, .basics .shot, .basics .b-box .shot, .intro p, .intro-text, .date, .credit, .credit a { color: var(--body-text); }
+.basics strong, .b-box strong { color: var(--accent); }
+.intro-text, .date, .credit { color: #3a3a3a; }
+main a { color: var(--accent); }
+.capture dt, .kind, .category .kind a { color: var(--accent); }
+.card, .side, .about-box, .b-box, .legend, .ou-link, .pending, .learned { color: var(--body-text); }
+.card-text p, .legend-title, .leg-count, .soon span, .ou-link p { color: #3a3a3a; }
+/* Our Universe: the text under each picture gets its own cream panel */
+.ou-text { background: var(--sheet); border-radius: 14px; padding: 14px 18px; margin-top: 10px;
+  --petal: var(--body-text); --muted: #3a3a3a; color: var(--body-text); }
+.ou-text a, .ou-credit, .ou-credit a, .ou-kind { color: #3a3a3a; }
+.ou-mine, .moon-tag, .moon-tag.dark { color: var(--body-text); }
+.heart { border-color: var(--line); color: var(--line); }
+/* Our Universe top bar sits on the orchid: keep it light */
+.ou-top h1 { color: #fff; }
+.ou-top .home { color: var(--gold-text); }
