@@ -61,12 +61,12 @@ def asset_version(name):
     return hashlib.sha1((ROOT / "site" / name).read_bytes()).hexdigest()[:8]
 
 
-# Small daffodil icon (same flower as the sky-map markers: six pale petals around an orange trumpet).
-DAFFODIL = ('<svg class="daffodil-icon" viewBox="-12 -12 24 24" width="1em" height="1em" aria-hidden="true">'
-            + "".join(f'<ellipse cx="0" cy="-6.2" rx="3.4" ry="6" fill="#fbe9a0" stroke="#e0b93a" '
+# Daffodil icon: exactly the sky-map marker from site/sky.js daffodil() (keep the two in step).
+DAFFODIL = ('<svg class="daffodil-icon" viewBox="-14.5 -14.5 29 29" width="1em" height="1em" aria-hidden="true">'
+            + "".join(f'<ellipse cx="0" cy="-7" rx="3.6" ry="7" fill="#fbe9a0" stroke="#e9c94f" '
                       f'stroke-width="0.6" transform="rotate({i * 60})"/>' for i in range(6))
-            + '<circle r="4.3" fill="#f2a91d" stroke="#c9780c" stroke-width="0.9" stroke-dasharray="1.6 1"/>'
-            '<circle r="1.7" fill="#d9840f"/></svg>')
+            + '<circle r="4.6" fill="#f2a91d" stroke="#c9780c" stroke-width="0.9" stroke-dasharray="1.6 1"/>'
+            '<circle r="1.8" fill="#d9840f"/></svg>')
 
 
 def page(title, body, extra_head=""):
