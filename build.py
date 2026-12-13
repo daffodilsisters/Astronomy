@@ -418,7 +418,7 @@ def capture_block(n):
     if n.get("exposures"):
         time = f"{time} ({n['exposures']})" if time else n["exposures"]
     rows = [("Telescope", n.get("telescope")), ("Capture time", time), ("Location", loc),
-            ("Sky", sky_text(bortle, n.get("sky_mag"))), ("Captured", fmt_date(n["date"])),
+            ("Sky", sky_text(bortle, n.get("sky_mag"))), ("Captured", n.get("captured") or fmt_date(n["date"])),
             ("Photo", "Daffodil Sisters")]
     cells = "".join(f'<div><dt>{k}</dt><dd>{html.escape(str(v))}</dd></div>' for k, v in rows if v)
     return f'<dl class="capture">{cells}</dl>'
