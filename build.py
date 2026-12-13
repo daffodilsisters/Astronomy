@@ -325,6 +325,28 @@ def build_home(objs):
     return page("Daffodil Sisters", body)
 
 
+def universe_match(o, t):
+    """Does object page o belong to Our Universe target t (universe: slug, or one of its ids in the name)?"""
+    return o.get("universe") == t["slug"] or any(
+        re.search(r"(?<![\w])" + re.escape(i) + r"(?![\w])", o["name"]) for i in t["ids"])
+
+
+def universe_blurb(o):
+    """The Our Universe card text for this object (text + more, with 'Look for' last), or None.
+    Henry 2026-12-13: object pages use this as their 'What we learned' text."""
+    f = ROOT / "universe.yaml"
+    if not f.exists():
+        return None
+    for t in yaml.safe_load(f.read_text()):
+        if universe_match(o, t):
+            text, more = t.get("text", "").strip(), (t.get("more") or "").strip()
+            if more:
+                k = text.find("Look for")
+                text = text + " " + more if k < 0 else text[:k] + more + " " + text[k:]
+            return text
+    return None
+
+
 def universe_targets(objs):
     """universe.yaml + picture credits, with the gold star and our own photo where we have a page."""
     f = ROOT / "universe.yaml"
@@ -334,8 +356,7 @@ def universe_targets(objs):
     out = []
     for t in yaml.safe_load(f.read_text()):
         t = dict(t)
-        mine = [o for o in objs if not o.get("sample") and (o.get("universe") == t["slug"] or any(
-            re.search(r"(?<![\w])" + re.escape(i) + r"(?![\w])", o["name"]) for i in t["ids"]))]
+        mine = [o for o in objs if not o.get("sample") and universe_match(o, t)]
         mine = [o for o in mine if thumb(o)]
         c = credits.get(t["slug"], {})
         t["got"] = bool(mine)
@@ -403,16 +424,10 @@ def capture_block(n):
     return f'<dl class="capture">{cells}</dl>'
 
 
-def how_block(n):
-    """'How we made this picture' note, under the capture card (how_made: in the night)."""
-    if not n.get("how_made"):
-        return ""
-    return f'<div class="how-made"><h3>How we made this picture</h3>{md(n["how_made"])}</div>'
-
-
 def build_object(o):
     nights = []
-    for n in o["nights"]:
+    blurb = universe_blurb(o)
+    for i, n in enumerate(o["nights"]):
         left, right = n.get("left") or {}, n.get("right") or {}
 
         def side(s, cls):
@@ -420,8 +435,10 @@ def build_object(o):
             return f'<div class="side {cls}">{img}<div class="story">{md(s.get("story"))}</div></div>'
 
         facts = n.get("location") or n.get("sky") or ""
-        learned = (f'<div class="learned"><h3>What we learned</h3>{md(n["learned"])}</div>'
-                   if n.get("learned") else "")
+        # "What we learned" = the Our Universe card text, shown once (first night); objects that
+        # aren't in Our Universe fall back to the night's own learned: text.
+        text = (blurb if i == 0 else None) if blurb else n.get("learned")
+        learned = f'<div class="learned"><h3>What we learned</h3>{md(text)}</div>' if text else ""
         nights.append(f"""
 <section class="night">
   <p class="date">{fmt_date(n['date'])}{' · ' + html.escape(facts) if facts else ''}</p>
@@ -429,7 +446,6 @@ def build_object(o):
   <div class="sides">{side(left, 'left')}{side(right, 'right')}</div>
   {learned}
   {capture_block(n)}
-  {how_block(n)}
 </section>""")
 
     body = f"""
