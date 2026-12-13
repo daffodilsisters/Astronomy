@@ -333,3 +333,4 @@ body.ou main { max-width: none; padding: 0; }
 /* Hide the drawing boxes when a night has no drawings or stories yet */
 .sides:not(:has(img, .story > *)) { display: none; }
 .ou-text .heart:not(.on) { border-color: var(--line); color: var(--accent); }
+.daffodil-icon { display: inline-block; vertical-align: -0.15em; width: 1.05em; height: 1.05em; }

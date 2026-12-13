@@ -96,7 +96,7 @@
       el("image", { href: o.img, x: px, y: py, width: T, height: T,
         preserveAspectRatio: "xMidYMid slice" }, a);
     } else {
-      el("text", { x: px + T / 2, y: py + T / 2 + 8, class: "frame-empty" }, a).textContent = "✿";
+      daffodil(a, px + T / 2, py + T / 2);   // no picture yet: a daffodil in the empty frame
     }
     el("rect", { x: px, y: py, width: T, height: T, rx: 3, class: "frame" }, a);
     el("text", { x: px + T / 2, y: b.top ? b.y + 15 : py + T + 17, class: "label" }, a).textContent = short(o.name);

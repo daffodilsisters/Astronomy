@@ -61,6 +61,14 @@ def asset_version(name):
     return hashlib.sha1((ROOT / "site" / name).read_bytes()).hexdigest()[:8]
 
 
+# Small daffodil icon (same flower as the sky-map markers: six pale petals around an orange trumpet).
+DAFFODIL = ('<svg class="daffodil-icon" viewBox="-12 -12 24 24" width="1em" height="1em" aria-hidden="true">'
+            + "".join(f'<ellipse cx="0" cy="-6.2" rx="3.4" ry="6" fill="#fbe9a0" stroke="#e0b93a" '
+                      f'stroke-width="0.6" transform="rotate({i * 60})"/>' for i in range(6))
+            + '<circle r="4.3" fill="#f2a91d" stroke="#c9780c" stroke-width="0.9" stroke-dasharray="1.6 1"/>'
+            '<circle r="1.7" fill="#d9840f"/></svg>')
+
+
 def page(title, body, extra_head=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -77,7 +85,7 @@ def page(title, body, extra_head=""):
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="/"><span class="flower">✿</span> Daffodil Sisters</a>
+  <a class="brand" href="/"><span class="flower">{DAFFODIL}</span> Daffodil Sisters</a>
 </header>
 <main>
 {body}
@@ -292,7 +300,7 @@ def build_home(objs):
     # legend under the map: hover a line to light up those daffodils, tap it for that category's page
     legend = "".join(
         f'<a class="leg" href="/basics/{c["slug"]}/" data-cat="{c["slug"]}">'
-        f'<span class="leg-flower">✿</span><span class="leg-name">{html.escape(c["title"])}</span>'
+        f'<span class="leg-flower">{DAFFODIL}</span><span class="leg-name">{html.escape(c["title"])}</span>'
         f'<span class="leg-count">{sum(1 for o in objs if category_of(o, cats) == c["slug"])}</span></a>'
         for c in cats)
     legend_html = (f'<section class="legend"><p class="legend-title">Legend</p>'
@@ -346,7 +354,7 @@ def build_universe(objs):
     body = f"""
 <div class="ou-wrap">
   <div class="ou-top">
-    <a class="home" href="/"><span class="flower">✿</span> Home</a>
+    <a class="home" href="/"><span class="flower">{DAFFODIL}</span> Home</a>
     <h1>Our Universe</h1>
     <div id="moon"></div>
     <div class="ou-filter"><button class="on" data-m="all">All</button><button data-m="good">🦄 Good now</button><button data-m="picks">♥ Our picks</button></div>
@@ -365,7 +373,7 @@ def photo_block(o, n):
         return f'<figure><img src="{media(o, n["photo"])}" alt="{html.escape(o["name"])}"></figure>'
     loc = n.get("location") or n.get("sky")
     where = f'<span>{html.escape(loc)}</span>' if loc else ""
-    return f'<div class="pending"><span class="flower">✿</span><strong>Photo pending</strong>{where}</div>'
+    return f'<div class="pending"><span class="flower">{DAFFODIL}</span><strong>Photo pending</strong>{where}</div>'
 
 
 BORTLE = {"Vermont": 4, "Maine": 2}   # our usual skies (Vermont measured 2026-12-10); a night can override with bortle:
