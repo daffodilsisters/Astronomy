@@ -5,13 +5,15 @@ type: spiral-galaxy
 ra: 1.564
 dec: 30.66
 nights:
-  - date: 2026-12-10
-    photo: 2026-12-10-v3.jpg
+  - date: 2026-12-12
+    # INTERNAL NOTE (Henry 2026-12-13): this photo is the Seestar's own stacked JPEG
+    # (Stacked_555_M 33_30.0s_IRCUT_20261212). Its raw subs and .fit stack were deleted, so it
+    # can NOT be combined with other night masters. Replace it once new M33 nights are processed.
+    photo: 2026-12-12-seestar.jpg
     location: Vermont
-    sky_mag: 21.2              # measured from our own subs this night, ±0.3
     telescope: ZWO Seestar S50
-    total_time: 43 minutes
-    exposures: 255 × 10 sec, IR-cut filter
+    total_time: 4 hours 38 minutes
+    exposures: 555 × 30 sec, IR-cut filter
     # Drawings and stories go here when the girls make them:
     # left:
     #   drawing: 2026-12-10-left.jpg
