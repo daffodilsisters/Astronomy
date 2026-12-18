@@ -14,7 +14,8 @@
   --serif: "EB Garamond", Garamond, "Adobe Garamond Pro", "Garamond Premier Pro", Georgia, serif;
 }
 * { box-sizing: border-box; }
-html { background: var(--orchid); font-size: 18px; }  /* Garamond runs small; lift the rem-sized labels */
+html { background: var(--orchid); font-size: 18px; }
+html:has(body.astro) { background: #1a0b2e; }
 body {
   margin: 0;
   background: var(--orchid);
@@ -334,3 +335,14 @@ body.ou main { max-width: none; padding: 0; }
 .sides:not(:has(img, .story > *)) { display: none; }
 .ou-text .heart:not(.on) { border-color: var(--line); color: var(--accent); }
 .daffodil-icon { display: inline-block; vertical-align: -0.15em; width: 1.05em; height: 1.05em; }
+
+/* Home page: the rainbow astronaut is the background (Henry, 2026-12-18). Full screen width,
+   fixed behind everything; astronaut.js slides her up slowly so her boots arrive at the page bottom. */
+.astro-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #1a0b2e; }
+.astro-bg img { width: 100%; height: auto; max-width: none; will-change: transform; }
+body.astro { background: transparent; }
+body.astro .site-footer { border-top: none; }
+/* Words that sit right on her get a soft dark shadow so they stay readable */
+body.astro .section-title, body.astro .credit, body.astro .brand, body.astro .site-footer {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 0, 0, 0.6);
+}

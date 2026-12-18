@@ -321,8 +321,11 @@ def build_home(objs):
 </section>
 <script>window.SKY_DATA = {json.dumps(data)};</script>
 <script src="/sky.js?v={asset_version('sky.js')}"></script>
+<div class="astro-bg" aria-hidden="true"><img src="/astronaut.png" alt=""></div>
+<script src="/astronaut.js?v={asset_version('astronaut.js')}"></script>
 """
-    return page("Daffodil Sisters", body)
+    # Henry 2026-12-18: the rainbow astronaut is the home page background (not on Our Universe)
+    return page("Daffodil Sisters", body).replace("<body>", '<body class="astro">', 1)
 
 
 def universe_match(o, t):
