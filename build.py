@@ -285,7 +285,7 @@ def build_home(objs):
         "deep": [
             {"name": o["name"], "slug": o["slug"], "ra": o["ra"], "dec": o["dec"],
              "kind": o.get("kind", ""), "img": thumb(o), "nights": len(o["nights"]),
-             "cat": category_of(o, cats)}
+             "cat": category_of(o, cats), "map_side": o.get("map_side", "")}
             for o in sky
         ],
     }
