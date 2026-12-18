@@ -60,15 +60,21 @@
   // Pictures are placed one by one, each in the first nearby spot that doesn't cover another.
   const T = 96, GAP = 44, LABEL = 22;           // picture size, gap from daffodil (doubled 2026-12-12), room for the name
   const placed = [];
+  let flowers = [];   // every daffodil: a picture may not cover another object's flower
   const free = (x, y) => x >= 4 && y >= 4 && x + T <= W - 4 && y + T + LABEL <= H - 4 &&
-    placed.every(b => x + T + 6 < b.x || b.x + T + 6 < x || y + T + LABEL + 6 < b.y || b.y + T + LABEL + 6 < y);
+    placed.every(b => x + T + 6 < b.x || b.x + T + 6 < x || y + T + LABEL + 6 < b.y || b.y + T + LABEL + 6 < y) &&
+    flowers.every(([fx, fy]) => fx < x - 10 || fx > x + T + 10 || fy < y - 10 || fy > y + T + LABEL + 10);
   // Each spot keeps a clear gap of at least d between the daffodil and the picture+name block.
   // When the picture sits above its daffodil, the name goes on top so it never covers the flower.
   const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
-  function spot(mx, my) {
+  // map_side in an object's file (below/above/left/right) says which way its picture should go first.
+  const SIDE = { above: [0, -1], right: [1, 0], below: [0, 1], left: [-1, 0] };
+  function spot(mx, my, side) {
+    const pref = SIDE[side];
+    const dirs = pref ? [pref, ...DIRS.filter(d => d[0] !== pref[0] || d[1] !== pref[1])] : DIRS;
     for (let ring = 1; ring <= 6; ring++) {
       const d = GAP + (ring - 1) * 60;
-      for (const [sx, sy] of DIRS) {
+      for (const [sx, sy] of dirs) {
         const x = mx + sx * (d + T / 2) - T / 2, y = my + sy * (d + (T + LABEL) / 2) - (T + LABEL) / 2;
         if (free(x, y)) return { x, y, top: sy < 0 };
       }
@@ -81,7 +87,8 @@
   const marks = data.deep.map(o => ({ o, xy: proj(o.ra, o.dec) }));
   marks.sort((a, b) => a.xy[0] - b.xy[0]);
   marks.forEach(({ o, xy: [x, y] }) => {
-    const b = spot(x, y);
+    flowers = marks.filter(m => m.o !== o).map(m => m.xy);
+    const b = spot(x, y, o.map_side);
     placed.push(b);
     const a = el("a", { href: `/${o.slug}/`, class: "obj", "data-cat": o.cat || "" }, ours);
     a.appendChild(document.createElementNS(NS, "title")).textContent =
