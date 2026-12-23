@@ -429,8 +429,10 @@ def capture_block(n):
 
 
 # Henry 2026-12-23: one Alyssa background per kind of object page (docs/backgrounds/), keyed by
-# the Astronomy Basics category. Kinds not listed keep the orchid background.
-PAGE_BACKGROUNDS = {"galaxy": "galaxy.jpg"}
+# the Astronomy Basics category, e.g. {"galaxy": "galaxy.jpg"}. A page can also pick one itself with
+# `background: galaxy.jpg` in its front matter. Pages with neither keep the orchid background.
+# For now only Andromeda has one (Henry is trying it on one page first).
+PAGE_BACKGROUNDS = {}
 
 
 def build_object(o):
@@ -466,7 +468,7 @@ def build_object(o):
   {''.join(nights)}
   <p class="back"><a href="/">← Back to the sky</a></p>
 </article>"""
-    bg = PAGE_BACKGROUNDS.get(category_of(o, categories()))
+    bg = o.get("background") or PAGE_BACKGROUNDS.get(category_of(o, categories()))
     if not bg:
         return page(f"{o['name']} · Daffodil Sisters", body)
     # Square picture of Alyssa for this kind of object: covers the screen and drifts up slowly
