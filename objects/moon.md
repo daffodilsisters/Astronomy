@@ -11,7 +11,7 @@ nights:
     total_time: 30-second video
     exposures: the sharpest 188 of 376 frames
     left:
-      drawing: 2026 C Moon.jpeg
+      drawing: 2026-11-29-left.jpg
       story: |
         The moon has craters on it from asteroids. People put flags on the moon
         so that people know that people have already been on the moon. You can
@@ -21,7 +21,7 @@ nights:
         The full moon makes stars harder to see because it spreads out too much light,
         so we take most pictures when there isn't a full moon.
     right:
-      drawing: 2026 M Moon.jpeg
+      drawing: 2026-11-29-right.jpg
       story: |
         I think the moon spins. The moon has dents and the moon it has stars
         around it. It is shiny. People put flags in microscopes on the moon.
