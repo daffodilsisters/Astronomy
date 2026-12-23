@@ -1,5 +1,4 @@
 ---
-background: galaxy.jpg
 name: The Andromeda Galaxy (M31)
 kind: Galaxy
 type: spiral-galaxy
