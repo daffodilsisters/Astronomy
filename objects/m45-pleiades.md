@@ -1,5 +1,5 @@
 ---
-background: clusters-pleiades.jpg
+background: m45-net.jpg
 name: The Pleiades (M45)
 kind: Star cluster
 type: open-cluster
