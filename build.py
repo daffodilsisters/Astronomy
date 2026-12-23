@@ -218,6 +218,7 @@ def cards_or_soon(shot):
 def build_category(c, objs, cats):
     """/basics/<slug>/: the box from Astronomy Basics, then everything we've shot, grouped by kind."""
     mine = [o for o in objs if category_of(o, cats) == c["slug"]]
+    bg = CATEGORY_BACKGROUNDS.get(c["slug"])   # its own Alyssa picture; the gap sits at the end of the page
     sections = []
     if c["subs"]:
         for s in c["subs"]:
@@ -240,9 +241,10 @@ def build_category(c, objs, cats):
   <h1>{html.escape(c['plural'])}</h1>
   <div class="b-box">{markdown.markdown(f"**{c['title']}:** {c['intro']}")}</div>
   {''.join(sections)}
+  {bg_window(bg) if bg else ''}
   <p class="back"><a href="/basics/">← Astronomy Basics</a> &nbsp; <a href="/">← Back to the sky</a></p>
 </article>"""
-    return page(f"{c['plural']} · Daffodil Sisters", body)
+    return bg_page(f"{c['plural']} · Daffodil Sisters", body, bg)
 
 
 def thumb(o):
@@ -435,6 +437,8 @@ def capture_block(n):
 # `background: galaxy.jpg` in its front matter. Pages with neither keep the orchid background.
 PAGE_BACKGROUNDS = {"galaxy": "galaxy.jpg", "star": "star.jpg", "planet": "planet.jpg",
                     "nebula": "nebula.jpg", "star-cluster": "star-cluster.jpg"}
+# The Astronomy Basics kind pages (/basics/<kind>/) each get their own picture too (Henry 2026-12-23).
+CATEGORY_BACKGROUNDS = {"star": "stars-binary.jpg", "planet": "planets-rings.jpg", "nebula": "nebulae-butterfly.jpg"}
 # For each picture: where the middle of Alyssa's scene is (fraction of the picture's height, top = 0),
 # and how tall the clear gap under "What we learned" must be to show all of it (same units).
 BACKGROUND_FIT = {"galaxy.jpg": (0.31, 0.42), "star.jpg": (0.365, 0.70), "planet.jpg": (0.355, 0.60),
