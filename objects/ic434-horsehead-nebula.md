@@ -1,4 +1,5 @@
 ---
+background: horsehead.jpg
 name: The Horsehead Nebula (IC 434)
 kind: Nebula
 type: dark-nebula

@@ -1,4 +1,5 @@
 ---
+background: vega.jpg
 name: Vega
 kind: Star
 type: star

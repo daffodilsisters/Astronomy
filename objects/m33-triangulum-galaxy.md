@@ -1,5 +1,5 @@
 ---
-background: galaxies-pair.jpg
+background: triangulum.jpg
 name: The Triangulum Galaxy (M33)
 kind: Galaxy
 type: spiral-galaxy
