@@ -320,6 +320,7 @@ def build_home(objs):
   <div class="grid">{cards}</div>
 </section>
 <script>window.SKY_DATA = {json.dumps(data)};</script>
+<script src="/constellations.js?v={asset_version('constellations.js')}"></script>
 <script src="/sky.js?v={asset_version('sky.js')}"></script>
 <div class="astro-bg" aria-hidden="true"><img src="/astronaut.png" alt=""></div>
 <script src="/astronaut.js?v={asset_version('astronaut.js')}"></script>
