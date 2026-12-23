@@ -79,6 +79,8 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
   text-transform: uppercase; letter-spacing: 0.08em; margin: 0;
 }
 .object h1 { font-size: 2.4rem; font-weight: normal; margin: 0 0 8px; }
+.object .title-note { margin: 0; font-size: 0.85rem; font-style: italic; color: #f6ecfa; }
+.object .star-mark { font-size: 0.7em; margin-left: 0.05em; }
 .intro-text { color: var(--muted); margin-bottom: 10px; }
 .night { border-top: 1px solid var(--line); padding-top: 26px; margin-top: 26px; }
 .date { color: var(--muted); font: 0.85rem var(--serif); margin: 0 0 14px; }
