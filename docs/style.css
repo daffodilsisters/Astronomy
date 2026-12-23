@@ -360,7 +360,7 @@ body.astro .section-title, body.astro .credit, body.astro .brand, body.astro .si
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 0, 0, 0.6);
 }
 /* Subpage backgrounds (square Alyssa pictures, 2026-12-23): always cover the whole screen, centred left-right. */
-.astro-bg img.cover { position: absolute; top: 0; left: 50%; width: max(100vw, 100vh); margin-left: calc(max(100vw, 100vh) / -2); }
+.astro-bg img.cover { position: absolute; top: 0; left: 50%; width: max(100vw, 120vh); margin-left: calc(max(100vw, 120vh) / -2); }
 /* a little more room between the boxes so she peeks through (Henry, 2026-12-23) */
 body.bg-page figure, body.bg-page .sides { margin-bottom: 34px; }
 body.bg-page .learned, body.bg-page .capture { margin-top: 34px; }
@@ -368,3 +368,6 @@ body.bg-page .night { margin-top: 34px; padding-top: 34px; }
 body.bg-page .kind, body.bg-page .object h1, body.bg-page .date, body.bg-page .back a, body.bg-page .title-note {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 0, 0, 0.6);
 }
+/* The clear gap where all of Alyssa shows (Henry, 2026-12-23): a bit taller than she is in the picture */
+.bg-window { height: calc(0.42 * max(100vw, 120vh)); }
+body.bg-page .bg-window + .capture { margin-top: 0; }

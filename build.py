@@ -433,11 +433,14 @@ def capture_block(n):
 # `background: galaxy.jpg` in its front matter. Pages with neither keep the orchid background.
 # For now only Andromeda has one (Henry is trying it on one page first).
 PAGE_BACKGROUNDS = {}
+# Where Alyssa's middle is in each picture, as a fraction of its height (top = 0).
+BACKGROUND_FOCUS = {"galaxy.jpg": 0.31}
 
 
 def build_object(o):
     nights = []
     blurb = universe_blurb(o)
+    bg = o.get("background") or PAGE_BACKGROUNDS.get(category_of(o, categories()))
     for i, n in enumerate(o["nights"]):
         left, right = n.get("left") or {}, n.get("right") or {}
 
@@ -456,6 +459,7 @@ def build_object(o):
   {photo_block(o, n)}
   <div class="sides">{side(left, 'left')}{side(right, 'right')}</div>
   {learned}
+  {'<div class="bg-window" aria-hidden="true"></div>' if bg and i == 0 else ''}
   {capture_block(n)}
 </section>""")
 
@@ -468,13 +472,14 @@ def build_object(o):
   {''.join(nights)}
   <p class="back"><a href="/">← Back to the sky</a></p>
 </article>"""
-    bg = o.get("background") or PAGE_BACKGROUNDS.get(category_of(o, categories()))
     if not bg:
         return page(f"{o['name']} · Daffodil Sisters", body)
-    # Square picture of Alyssa for this kind of object: covers the screen and drifts up slowly
-    # (never faster than the page). No extra space at the top (Henry).
+    # Square picture of Alyssa for this kind of object: covers the screen and drifts up slowly.
+    # No extra space at the top (Henry); instead a clear gap between "What we learned" and the
+    # capture card (.bg-window), timed so all of her shows in it as you scroll past.
+    focus = BACKGROUND_FOCUS.get(bg, 0.5)
     body += f"""
-<div class="astro-bg" aria-hidden="true"><img class="cover" data-slow="1" src="/backgrounds/{bg}" alt=""></div>
+<div class="astro-bg" aria-hidden="true"><img class="cover" data-slow="1" data-focus="{focus}" src="/backgrounds/{bg}" alt=""></div>
 <script src="/astronaut.js?v={asset_version('astronaut.js')}"></script>"""
     return page(f"{o['name']} · Daffodil Sisters", body).replace("<body>", '<body class="astro bg-page">', 1)
 
