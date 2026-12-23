@@ -458,7 +458,7 @@ BACKGROUND_FIT = {"galaxy.jpg": (0.31, 0.42), "star.jpg": (0.365, 0.70), "planet
                   "basics-planetarium.jpg": (0.40, 0.62), "basics-sextant.jpg": (0.40, 0.72), "sun-sunspots.jpg": (0.39, 0.54),
                   "eagle-pillars.jpg": (0.36, 0.62), "whirlpool-dj.jpg": (0.42, 0.62),
                   # fourth batch (2026-12-23): storybook scenes; spares wait in project files until their pages exist
-                  "triangulum.jpg": (0.385, 0.66), "christmas-tree.jpg": (0.41, 0.62), "horsehead.jpg": (0.38, 0.58), "vega.jpg": (0.375, 0.64),
+                  "triangulum.jpg": (0.385, 0.66), "christmas-tree.jpg": (0.41, 0.62), "vega.jpg": (0.375, 0.64),
                   "orion-nebula.jpg": (0.36, 0.52), "heart-nebula.jpg": (0.42, 0.54), "pacman-nebula.jpg": (0.41, 0.64), "rosette-nebula.jpg": (0.42, 0.6),
                   "crab-nebula.jpg": (0.31, 0.62), "jellyfish-nebula.jpg": (0.36, 0.56), "california-nebula.jpg": (0.36, 0.58), "flaming-star-nebula.jpg": (0.345, 0.58),
                   "bode-and-cigar.jpg": (0.415, 0.54), "beehive-cluster.jpg": (0.375, 0.72), "jupiter.jpg": (0.425, 0.58)}
