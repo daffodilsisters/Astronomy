@@ -9,7 +9,7 @@ nights:
   - date: 2026-12-12
     photo: 2026-12-12.jpg
     location: Vermont
-    telescope: ZWO Seestar S50
+    telescope: ZWO Seestar S50 Pro
     total_time: 1 hour 14 minutes
     exposures: 147 × 30 sec, IR-cut filter
     learned: |

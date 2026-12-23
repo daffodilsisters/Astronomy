@@ -6,11 +6,11 @@ type: open-cluster
 ra: 3.79
 dec: 24.12
 nights:
-  - date: 2026-12-10
+  - date: 2026-12-12
     photo: 2026-12-12-2nights.jpg
-    captured: December 10 and December 12, 2026
+    captured: [2026-12-10, 2026-12-12]
     location: Vermont
-    telescope: ZWO Seestar S50
+    telescope: ZWO Seestar S50 Pro
     total_time: 2 hours 36 minutes over 2 nights
     exposures: 523 × 10 sec on Dec 10 + 138 × 30 sec on Dec 12, IR-cut filter
     # Drawings and stories go here when the girls make them:

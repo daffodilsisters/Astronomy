@@ -69,7 +69,7 @@ RAW_EXT = {".fit", ".fits", ".fts"}
 IMG_EXT = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".tif", ".tiff"}
 SOLAR_SYSTEM = {"moon", "the moon", "sun", "the sun", "mercury", "venus", "mars",
                 "jupiter", "saturn", "uranus", "neptune"}
-DEFAULT_TELESCOPE = "ZWO Seestar S50"   # GUESS: matches the README example; override with Telescope: in notes
+DEFAULT_TELESCOPE = "ZWO Seestar S50 Pro"   # as in the raw files; override with Telescope: in notes
 DRAWING_MAX = 1400                       # same width as the existing Moon drawings
 
 

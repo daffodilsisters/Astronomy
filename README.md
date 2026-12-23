@@ -74,7 +74,7 @@ nights:
   - date: 2026-12-14
     photo: 2026-12-14.jpg
     location: Vermont          # state only; Vermont = Bortle 4 (measured), Maine = Bortle 2 (override with bortle:; add sky_mag: for a measured mag/arcsec²)
-    telescope: ZWO Seestar S50
+    telescope: ZWO Seestar S50 Pro
     total_time: 1.8 hours
     exposures: 332 × 20 sec
     left:
@@ -89,6 +89,10 @@ nights:
       What we learned together.
 ---
 ```
+
+If the picture combines several nights, list them all and use the last one as `date:`:
+`captured: [2026-12-10, 2026-12-17]`, and end `total_time:` with `over 2 nights`. The night counts on the
+cards and the sky map come from this list, and the build stops if the two don't agree.
 
 4. Run `python build.py`, then commit and push. The site updates in about a minute.
 
