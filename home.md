@@ -19,6 +19,6 @@ Our backyard in Vermont has Bortle Class 4 skies, which means it's pretty dark. 
 
 ## How
 
-Our Seestar S50 Pro telescope takes a lot of long exposure pictures of the same thing, then we stack all those pictures together, take out the noise, and assign consistent colors.
+Our Seestar S50 Pro telescope usually takes hundreds of pictures of the same thing, 10 to 30 seconds each. We line them up and stack them together, which brings out the faint parts and smooths away most of the noise (the grainy speckles). Then we take out the leftover glow of the night sky, match the colors to real measurements of the stars, clean up a little more noise, and brighten the picture so we can see it.
 
-<div class="pair"><div class="soon">Raw image<br><span>coming soon</span></div><div class="soon">Final image<br><span>coming soon</span></div></div>
+<div class="pair"><figure><img src="/how/pleiades-raw.jpg" alt="One raw picture of the Pleiades: a few small stars on a black sky" loading="lazy"><figcaption>Raw image<br><span>one 30-second picture</span></figcaption></figure><figure><img src="/how/pleiades-final.jpg" alt="Our finished picture of the Pleiades: bright stars with blue haze around them" loading="lazy"><figcaption>Final image<br><span>661 pictures stacked</span></figcaption></figure></div>
