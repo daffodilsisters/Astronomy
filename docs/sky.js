@@ -109,6 +109,37 @@
     el("circle", { cx: x, cy: y, r: 14, fill: "transparent" }, a);   // tap target
   });
 
+  if (svg.dataset.overlay && window.CONSTELLATIONS) nameConstellations(svg);
+  }
+
+  // Constellation map only: point at (or tap) any spot to see which constellation it is in
+  function nameConstellations(svg) {
+    const C = window.CONSTELLATIONS, wrap = svg.parentElement;
+    const tip = document.createElement("div");
+    tip.className = "con-tip";
+    tip.hidden = true;
+    wrap.appendChild(tip);
+    const hide = () => { tip.hidden = true; };
+    const show = e => {
+      if (e.target.closest(".obj")) return hide();      // pictures and daffodils have their own names
+      const r = svg.getBoundingClientRect();
+      const mx = e.clientX - r.left, my = e.clientY - r.top;
+      const row = C.rows[Math.floor(my / r.height * C.h)];
+      if (!row || mx < 0 || mx >= r.width) return hide();
+      let i = 0;
+      for (let left = Math.floor(mx / r.width * C.w); left >= row[i + 1]; i += 2) left -= row[i + 1];
+      const [name, meaning] = C.names[row[i]];
+      tip.innerHTML = `<b>${name}</b><span>${meaning}</span>`;
+      tip.hidden = false;
+      // just above the pointer, or below it near the top edge, and always inside the map
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      tip.style.left = Math.min(Math.max(4, mx - w / 2), r.width - w - 4) + "px";
+      tip.style.top = (my - h - 14 >= 4 ? my - h - 14 : my + 22) + "px";
+    };
+    svg.addEventListener("pointermove", e => { if (e.pointerType !== "touch") show(e); });
+    svg.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") hide(); });
+    svg.addEventListener("click", show);
+    document.addEventListener("click", e => { if (!svg.contains(e.target)) hide(); });
   }
 
   // Legend: hovering a category lights up its daffodils (on every map) and fades out the rest
