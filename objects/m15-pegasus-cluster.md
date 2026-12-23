@@ -1,4 +1,5 @@
 ---
+background: globular-snowglobe.jpg
 name: The Pegasus Cluster (M15)
 kind: Star cluster
 type: globular-cluster

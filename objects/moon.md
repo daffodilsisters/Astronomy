@@ -1,4 +1,5 @@
 ---
+background: basics-sextant.jpg
 name: The Moon
 kind: Our Moon
 type: planet          # Henry 2026-12-23: list the Moon under Planets

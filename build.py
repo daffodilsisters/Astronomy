@@ -191,7 +191,7 @@ def build_basics(objs):
 
     text = re.sub(r'<div class="b-box"([^>]*)>(.*?)</div>', box, text, flags=re.S)
     body_html = markdown.markdown(extensions=["md_in_html"], text=re.sub(r"\s*\[\[([a-z-]+)\]\]", lambda m: " " + links(m), text))
-    bg = "basics.jpg"
+    bg = BASICS_BACKGROUND
     body_html = body_html.replace("<h2>Measuring the Sky", bg_window(bg) + "\n<h2>Measuring the Sky", 1)
     body = f"""
 <article class="object basics">
@@ -438,7 +438,9 @@ def capture_block(n):
 PAGE_BACKGROUNDS = {"galaxy": "galaxy.jpg", "star": "star.jpg", "planet": "planet.jpg",
                     "nebula": "nebula.jpg", "star-cluster": "star-cluster.jpg"}
 # The Astronomy Basics kind pages (/basics/<kind>/) each get their own picture too (Henry 2026-12-23).
-CATEGORY_BACKGROUNDS = {"star": "stars-binary.jpg", "planet": "planet.jpg", "nebula": "nebulae-butterfly.jpg"}
+CATEGORY_BACKGROUNDS = {"star": "sun-sunspots.jpg", "planet": "planet.jpg", "nebula": "eagle-pillars.jpg",
+                        "galaxy": "whirlpool-dj.jpg", "star-cluster": "star-cluster.jpg"}
+BASICS_BACKGROUND = "basics-planetarium.jpg"   # Astronomy Basics page, gap just before "Measuring the Sky"
 # For each picture: where the middle of Alyssa's scene is (fraction of the picture's height, top = 0),
 # and how tall the clear gap under "What we learned" must be to show all of it (same units).
 BACKGROUND_FIT = {"galaxy.jpg": (0.31, 0.42), "star.jpg": (0.365, 0.70), "planet.jpg": (0.355, 0.60),
@@ -449,7 +451,12 @@ BACKGROUND_FIT = {"galaxy.jpg": (0.31, 0.42), "star.jpg": (0.365, 0.70), "planet
                   "nebulae-bubbles.jpg": (0.36, 0.66), "nebulae-butterfly.jpg": (0.32, 0.62),
                   "planets-mars.jpg": (0.37, 0.56), "planets-rings.jpg": (0.37, 0.44),
                   "stars-binary.jpg": (0.40, 0.51), "stars-cradle.jpg": (0.32, 0.46),
-                  "basics-compass.jpg": (0.29, 0.49), "basics-measure.jpg": (0.36, 0.54)}
+                  "basics-compass.jpg": (0.29, 0.49), "basics-measure.jpg": (0.36, 0.54),
+                  # third batch (2026-12-23): drawn loosely around real targets
+                  "m31-surf.jpg": (0.34, 0.50), "m101-portal.jpg": (0.30, 0.48), "m45-net.jpg": (0.34, 0.63),
+                  "globular-snowglobe.jpg": (0.44, 0.58), "open-balloons.jpg": (0.42, 0.66),
+                  "basics-planetarium.jpg": (0.40, 0.62), "basics-sextant.jpg": (0.40, 0.72), "sun-sunspots.jpg": (0.39, 0.54),
+                  "eagle-pillars.jpg": (0.36, 0.62), "whirlpool-dj.jpg": (0.42, 0.62)}
 
 
 def build_object(o):
