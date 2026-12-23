@@ -191,12 +191,14 @@ def build_basics(objs):
 
     text = re.sub(r'<div class="b-box"([^>]*)>(.*?)</div>', box, text, flags=re.S)
     body_html = markdown.markdown(extensions=["md_in_html"], text=re.sub(r"\s*\[\[([a-z-]+)\]\]", lambda m: " " + links(m), text))
+    bg = "basics.jpg"
+    body_html = body_html.replace("<h2>Measuring the Sky", bg_window(bg) + "\n<h2>Measuring the Sky", 1)
     body = f"""
 <article class="object basics">
   {body_html}
   <p class="back"><a href="/">← Back to the sky</a></p>
 </article>"""
-    return page("Astronomy Basics · Daffodil Sisters", body)
+    return bg_page("Astronomy Basics · Daffodil Sisters", body, bg)
 
 
 def card(o):
@@ -431,10 +433,12 @@ def capture_block(n):
 # Henry 2026-12-23: one Alyssa background per kind of object page (docs/backgrounds/), keyed by
 # the Astronomy Basics category, e.g. {"galaxy": "galaxy.jpg"}. A page can also pick one itself with
 # `background: galaxy.jpg` in its front matter. Pages with neither keep the orchid background.
-PAGE_BACKGROUNDS = {"galaxy": "galaxy.jpg"}
+PAGE_BACKGROUNDS = {"galaxy": "galaxy.jpg", "star": "star.jpg", "planet": "planet.jpg",
+                    "nebula": "nebula.jpg", "star-cluster": "star-cluster.jpg"}
 # For each picture: where the middle of Alyssa's scene is (fraction of the picture's height, top = 0),
 # and how tall the clear gap under "What we learned" must be to show all of it (same units).
-BACKGROUND_FIT = {"galaxy.jpg": (0.31, 0.42)}
+BACKGROUND_FIT = {"galaxy.jpg": (0.31, 0.42), "star.jpg": (0.365, 0.70), "planet.jpg": (0.355, 0.60),
+                  "nebula.jpg": (0.38, 0.56), "star-cluster.jpg": (0.37, 0.72), "basics.jpg": (0.40, 0.50)}
 
 
 def build_object(o):
@@ -459,7 +463,7 @@ def build_object(o):
   {photo_block(o, n)}
   <div class="sides">{side(left, 'left')}{side(right, 'right')}</div>
   {learned}
-  {f'<div class="bg-window" style="--win: {BACKGROUND_FIT.get(bg, (0.5, 0.5))[1]}" aria-hidden="true"></div>' if bg and i == 0 else ''}
+  {bg_window(bg) if bg and i == 0 else ''}
   {capture_block(n)}
 </section>""")
 
@@ -472,16 +476,25 @@ def build_object(o):
   {''.join(nights)}
   <p class="back"><a href="/">← Back to the sky</a></p>
 </article>"""
+    return bg_page(f"{o['name']} · Daffodil Sisters", body, bg)
+
+
+def bg_window(bg):
+    """The clear gap where all of Alyssa's scene shows as you scroll past it."""
+    return f'<div class="bg-window" style="--win: {BACKGROUND_FIT.get(bg, (0.5, 0.5))[1]}" aria-hidden="true"></div>'
+
+
+def bg_page(title, body, bg):
+    """page(), with one of Henry's Alyssa pictures behind it when bg is set."""
     if not bg:
-        return page(f"{o['name']} · Daffodil Sisters", body)
-    # Square picture of Alyssa for this kind of object: covers the screen and drifts up slowly.
-    # No extra space at the top (Henry); instead a clear gap between "What we learned" and the
-    # capture card (.bg-window), timed so all of her shows in it as you scroll past.
+        return page(title, body)
+    # Square picture: covers the screen and drifts up slowly. No extra space at the top (Henry);
+    # instead a clear gap (.bg-window), timed so all of her shows in it as you scroll past.
     focus = BACKGROUND_FIT.get(bg, (0.5, 0.5))[0]
     body += f"""
 <div class="astro-bg" aria-hidden="true"><img class="cover" data-slow="1" data-focus="{focus}" src="/backgrounds/{bg}" alt=""></div>
 <script src="/astronaut.js?v={asset_version('astronaut.js')}"></script>"""
-    return page(f"{o['name']} · Daffodil Sisters", body).replace("<body>", '<body class="astro bg-page">', 1)
+    return page(title, body).replace("<body>", '<body class="astro bg-page">', 1)
 
 
 def main():
