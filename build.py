@@ -469,8 +469,8 @@ def build_object(o):
     bg = PAGE_BACKGROUNDS.get(category_of(o, categories()))
     if not bg:
         return page(f"{o['name']} · Daffodil Sisters", body)
-    # Square picture of Alyssa for this kind of object: covers the screen, an open space at the top lets
-    # her show before the words begin, and she drifts up slowly (never faster than the page).
+    # Square picture of Alyssa for this kind of object: covers the screen and drifts up slowly
+    # (never faster than the page). No extra space at the top (Henry).
     body += f"""
 <div class="astro-bg" aria-hidden="true"><img class="cover" data-slow="1" src="/backgrounds/{bg}" alt=""></div>
 <script src="/astronaut.js?v={asset_version('astronaut.js')}"></script>"""
