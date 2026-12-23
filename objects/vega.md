@@ -11,6 +11,10 @@ nights:
     telescope: ZWO Seestar S50
     total_time: 5 minutes
     exposures: 11 × 30 sec, IR-cut filter
+    left:
+      drawing: 2026-12-12-left.jpg
+    right:
+      drawing: 2026-12-12-right.jpg
     learned: |
       Vega is one of the brightest stars in our sky, a white-blue star about 25
       light-years away. It is twice as heavy as our Sun and spins so fast that it is
