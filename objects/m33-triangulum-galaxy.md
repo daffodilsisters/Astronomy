@@ -12,7 +12,7 @@ nights:
     # can NOT be combined with other night masters. Replace it once new M33 nights are processed.
     photo: 2026-12-12-seestar.jpg
     location: Vermont
-    telescope: ZWO Seestar S50
+    telescope: ZWO Seestar S50 Pro
     total_time: 4 hours 38 minutes
     exposures: 555 × 30 sec, IR-cut filter
     # Drawings and stories go here when the girls make them:

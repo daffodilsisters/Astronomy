@@ -9,7 +9,7 @@ nights:
   - date: 2026-12-22      # telescope photo; the drawings are from 2026-11-29
     photo: 2026-12-22.jpg
     location: Vermont
-    telescope: ZWO Seestar S50
+    telescope: ZWO Seestar S50 Pro
     total_time: 30-second video
     exposures: the sharpest 188 of 376 frames
     left:

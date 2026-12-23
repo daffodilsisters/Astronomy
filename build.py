@@ -39,6 +39,7 @@ def load_objects(include_samples):
         o["slug"] = f.stem
         o["intro_html"] = markdown.markdown(body.strip())
         o["nights"] = sorted(o.get("nights", []), key=lambda n: str(n["date"]), reverse=True)
+        check_nights(o)
         objs.append(o)
     return objs
 
@@ -50,6 +51,36 @@ def md(s):
 def fmt_date(d):
     d = d if isinstance(d, date) else date.fromisoformat(str(d))
     return d.strftime("%B %-d, %Y").replace(" 0", " ")
+
+
+def capture_dates(n):
+    """The nights that went into this entry's picture: its captured: list, or just its date."""
+    dates = n.get("captured") or [n["date"]]
+    return sorted({str(d) for d in (dates if isinstance(dates, list) else [dates])})
+
+
+def fmt_dates(n):
+    """'December 10 and December 17, 2026' for a picture that combines nights."""
+    ds = [fmt_date(d) for d in capture_dates(n)]
+    if len({d[-4:] for d in ds}) == 1:
+        ds = [d[:-6] for d in ds[:-1]] + ds[-1:]
+    return ds[0] if len(ds) == 1 else ", ".join(ds[:-1]) + " and " + ds[-1]
+
+
+def night_count(o):
+    return len({d for n in o["nights"] for d in capture_dates(n)})
+
+
+def check_nights(o):
+    """Stop the build when a page says 'over N nights' but doesn't list those N nights."""
+    for n in o["nights"]:
+        said = re.search(r"(\d+) nights", str(n.get("total_time", "")))
+        dates = capture_dates(n)
+        for d in dates:
+            date.fromisoformat(d)
+        if (int(said[1]) if said else 1) != len(dates) or str(n["date"]) != dates[-1]:
+            raise SystemExit(f"{o['slug']}: list every night in the picture under captured:, set date: to the "
+                             f"last one, and write 'over N nights' in total_time (listed: {', '.join(dates)})")
 
 
 def media(o, name):
@@ -205,7 +236,7 @@ def card(o):
     return f"""<a class="card" href="/{o['slug']}/">
   <img src="{thumb(o)}" alt="{html.escape(o['name'])}" loading="lazy">
   <div class="card-text"><h3>{html.escape(o['name'])}</h3>
-  <p>{html.escape(o.get('kind', ''))} · {len(o['nights'])} night{'s' if len(o['nights']) != 1 else ''}</p></div>
+  <p>{html.escape(o.get('kind', ''))} · {night_count(o)} night{'s' if night_count(o) != 1 else ''}</p></div>
 </a>"""
 
 
@@ -288,7 +319,7 @@ def build_home(objs):
     data = {
         "deep": [
             {"name": o["name"], "slug": o["slug"], "ra": o["ra"], "dec": o["dec"],
-             "kind": o.get("kind", ""), "img": thumb(o), "nights": len(o["nights"]),
+             "kind": o.get("kind", ""), "img": thumb(o), "nights": night_count(o),
              "cat": category_of(o, cats)}
             for o in sky
         ],
@@ -426,7 +457,7 @@ def capture_block(n):
     if n.get("exposures"):
         time = f"{time} ({n['exposures']})" if time else n["exposures"]
     rows = [("Telescope", n.get("telescope")), ("Capture time", time), ("Location", loc),
-            ("Sky", sky_text(bortle, n.get("sky_mag"))), ("Captured", n.get("captured") or fmt_date(n["date"])),
+            ("Sky", sky_text(bortle, n.get("sky_mag"))), ("Captured", fmt_dates(n)),
             ("Photo", "Daffodil Sisters")]
     cells = "".join(f'<div><dt>{k}</dt><dd>{html.escape(str(v))}</dd></div>' for k, v in rows if v)
     return f'<dl class="capture">{cells}</dl>'
@@ -482,7 +513,7 @@ def build_object(o):
         learned = f'<div class="learned"><h3>What we learned</h3>{md(text)}</div>' if text else ""
         nights.append(f"""
 <section class="night">
-  <p class="date">{fmt_date(n['date'])}{' · ' + html.escape(facts) if facts else ''}</p>
+  <p class="date">{fmt_dates(n)}{' · ' + html.escape(facts) if facts else ''}</p>
   {photo_block(o, n)}
   <div class="sides">{side(left, 'left')}{side(right, 'right')}</div>
   {learned}
