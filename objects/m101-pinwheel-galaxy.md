@@ -1,4 +1,5 @@
 ---
+background: galaxies-edge.jpg
 name: The Pinwheel Galaxy (M101)
 kind: Galaxy
 type: spiral-galaxy

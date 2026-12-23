@@ -438,7 +438,14 @@ PAGE_BACKGROUNDS = {"galaxy": "galaxy.jpg", "star": "star.jpg", "planet": "plane
 # For each picture: where the middle of Alyssa's scene is (fraction of the picture's height, top = 0),
 # and how tall the clear gap under "What we learned" must be to show all of it (same units).
 BACKGROUND_FIT = {"galaxy.jpg": (0.31, 0.42), "star.jpg": (0.365, 0.70), "planet.jpg": (0.355, 0.60),
-                  "nebula.jpg": (0.38, 0.56), "star-cluster.jpg": (0.37, 0.72), "basics.jpg": (0.40, 0.50)}
+                  "nebula.jpg": (0.38, 0.56), "star-cluster.jpg": (0.37, 0.72), "basics.jpg": (0.40, 0.50),
+                  # second batch (2026-12-23): one picture per page, set with `background:` in objects/*.md
+                  "galaxies-edge.jpg": (0.42, 0.56), "galaxies-pair.jpg": (0.31, 0.48),
+                  "clusters-lantern.jpg": (0.36, 0.50), "clusters-pleiades.jpg": (0.385, 0.58),
+                  "nebulae-bubbles.jpg": (0.36, 0.66), "nebulae-butterfly.jpg": (0.32, 0.62),
+                  "planets-mars.jpg": (0.37, 0.56), "planets-rings.jpg": (0.37, 0.44),
+                  "stars-binary.jpg": (0.40, 0.51), "stars-cradle.jpg": (0.32, 0.46),
+                  "basics-compass.jpg": (0.29, 0.49), "basics-measure.jpg": (0.36, 0.54)}
 
 
 def build_object(o):
