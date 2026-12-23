@@ -455,7 +455,8 @@ def build_object(o):
     body = f"""
 <article class="object">
   <p class="kind">{html.escape(o.get('kind', ''))}</p>
-  <h1>{html.escape(o['name'])}</h1>
+  <h1>{html.escape(o['name'])}{'<span class="star-mark">*</span>' if o.get('title_note') else ''}</h1>
+  {f'<p class="title-note">*{html.escape(o["title_note"])}</p>' if o.get('title_note') else ''}
   <div class="intro-text">{o['intro_html']}</div>
   {''.join(nights)}
   <p class="back"><a href="/">← Back to the sky</a></p>

@@ -3,6 +3,7 @@ name: The Moon
 kind: Our Moon
 type: planet          # Henry 2026-12-23: list the Moon under Planets
 solar_system: true
+title_note: Yes, we know it's not a planet.
 nights:
   - date: 2026-12-22      # telescope photo; the drawings are from 2026-11-29
     photo: 2026-12-22.jpg
