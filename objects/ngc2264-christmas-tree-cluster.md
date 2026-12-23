@@ -1,4 +1,5 @@
 ---
+background: clusters-lantern.jpg
 name: The Christmas Tree Cluster (NGC 2264)
 kind: Star cluster
 type: embedded-cluster
