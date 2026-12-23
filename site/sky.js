@@ -60,11 +60,15 @@
   // Pictures are placed one by one, each in the first nearby spot that doesn't cover another.
   const T = 96, GAP = 44, LABEL = 22;           // picture size, gap from daffodil (doubled 2026-12-12), room for the name
   const placed = [];
+  const FLOWER = 16;                            // keep pictures at least this far from every daffodil's centre
   const free = (x, y) => x >= 4 && y >= 4 && x + T <= W - 4 && y + T + LABEL <= H - 4 &&
-    placed.every(b => x + T + 6 < b.x || b.x + T + 6 < x || y + T + LABEL + 6 < b.y || b.y + T + LABEL + 6 < y);
+    placed.every(b => x + T + 6 < b.x || b.x + T + 6 < x || y + T + LABEL + 6 < b.y || b.y + T + LABEL + 6 < y) &&
+    marks.every(({ xy: [fx, fy] }) => fx + FLOWER < x || x + T + FLOWER < fx ||
+      fy + FLOWER < y || y + T + LABEL + FLOWER < fy);
+  // Straight up is tried first, then straight down, then the sides and corners.
   // Each spot keeps a clear gap of at least d between the daffodil and the picture+name block.
   // When the picture sits above its daffodil, the name goes on top so it never covers the flower.
-  const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
+  const DIRS = [[0, -1], [0, 1], [1, -1], [1, 0], [1, 1], [-1, 1], [-1, 0], [-1, -1]];
   function spot(mx, my) {
     for (let ring = 1; ring <= 6; ring++) {
       const d = GAP + (ring - 1) * 60;
