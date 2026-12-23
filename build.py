@@ -438,7 +438,7 @@ def capture_block(n):
 PAGE_BACKGROUNDS = {"galaxy": "galaxy.jpg", "star": "star.jpg", "planet": "planet.jpg",
                     "nebula": "nebula.jpg", "star-cluster": "star-cluster.jpg"}
 # The Astronomy Basics kind pages (/basics/<kind>/) each get their own picture too (Henry 2026-12-23).
-CATEGORY_BACKGROUNDS = {"star": "stars-binary.jpg", "planet": "planets-rings.jpg", "nebula": "nebulae-butterfly.jpg"}
+CATEGORY_BACKGROUNDS = {"star": "stars-binary.jpg", "planet": "planet.jpg", "nebula": "nebulae-butterfly.jpg"}
 # For each picture: where the middle of Alyssa's scene is (fraction of the picture's height, top = 0),
 # and how tall the clear gap under "What we learned" must be to show all of it (same units).
 BACKGROUND_FIT = {"galaxy.jpg": (0.31, 0.42), "star.jpg": (0.365, 0.70), "planet.jpg": (0.355, 0.60),
