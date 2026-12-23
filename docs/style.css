@@ -359,3 +359,10 @@ body.astro .site-footer { border-top: none; }
 body.astro .section-title, body.astro .credit, body.astro .brand, body.astro .site-footer {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 0, 0, 0.6);
 }
+/* Subpage backgrounds (square Alyssa pictures, 2026-12-23): always cover the whole screen, centred
+   left-right, with an open space at the top so she shows before the words start. */
+.astro-bg img.cover { position: absolute; top: 0; left: 50%; width: max(100vw, 100vh); margin-left: calc(max(100vw, 100vh) / -2); }
+body.bg-page .object { margin-top: 56vh; }
+body.bg-page .kind, body.bg-page .object h1, body.bg-page .date, body.bg-page .back a, body.bg-page .title-note {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 0, 0, 0.6);
+}

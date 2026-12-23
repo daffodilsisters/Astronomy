@@ -428,6 +428,11 @@ def capture_block(n):
     return f'<dl class="capture">{cells}</dl>'
 
 
+# Henry 2026-12-23: one Alyssa background per kind of object page (docs/backgrounds/), keyed by
+# the Astronomy Basics category. Kinds not listed keep the orchid background.
+PAGE_BACKGROUNDS = {"galaxy": "galaxy.jpg"}
+
+
 def build_object(o):
     nights = []
     blurb = universe_blurb(o)
@@ -461,7 +466,15 @@ def build_object(o):
   {''.join(nights)}
   <p class="back"><a href="/">← Back to the sky</a></p>
 </article>"""
-    return page(f"{o['name']} · Daffodil Sisters", body)
+    bg = PAGE_BACKGROUNDS.get(category_of(o, categories()))
+    if not bg:
+        return page(f"{o['name']} · Daffodil Sisters", body)
+    # Square picture of Alyssa for this kind of object: covers the screen, an open space at the top lets
+    # her show before the words begin, and she drifts up slowly (never faster than the page).
+    body += f"""
+<div class="astro-bg" aria-hidden="true"><img class="cover" data-slow="1" src="/backgrounds/{bg}" alt=""></div>
+<script src="/astronaut.js?v={asset_version('astronaut.js')}"></script>"""
+    return page(f"{o['name']} · Daffodil Sisters", body).replace("<body>", '<body class="astro bg-page">', 1)
 
 
 def main():
