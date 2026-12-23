@@ -8,8 +8,9 @@
   function place() {
     ticking = false;
     const view = window.innerHeight;
-    const travel = Math.max(0, img.offsetHeight - view);                     // how far she moves in total
     const page = Math.max(1, document.documentElement.scrollHeight - view);  // how far the page scrolls
+    let travel = Math.max(0, img.offsetHeight - view);                       // how far she moves in total
+    if (img.dataset.slow) travel = Math.min(travel, page * 0.6);             // subpages: always slower than the page
     const f = Math.min(1, Math.max(0, window.scrollY / page));
     img.style.transform = `translate3d(0, ${-travel * f}px, 0)`;
   }
