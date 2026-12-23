@@ -369,5 +369,5 @@ body.bg-page .kind, body.bg-page .object h1, body.bg-page .date, body.bg-page .b
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 0, 0, 0.6);
 }
 /* The clear gap where all of Alyssa shows (Henry, 2026-12-23): a bit taller than she is in the picture */
-.bg-window { height: calc(0.42 * max(100vw, 120vh)); }
+.bg-window { height: min(calc(var(--win, 0.42) * max(100vw, 120vh)), 94vh); }
 body.bg-page .bg-window + .capture { margin-top: 0; }

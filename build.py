@@ -431,10 +431,10 @@ def capture_block(n):
 # Henry 2026-12-23: one Alyssa background per kind of object page (docs/backgrounds/), keyed by
 # the Astronomy Basics category, e.g. {"galaxy": "galaxy.jpg"}. A page can also pick one itself with
 # `background: galaxy.jpg` in its front matter. Pages with neither keep the orchid background.
-# For now only Andromeda has one (Henry is trying it on one page first).
-PAGE_BACKGROUNDS = {}
-# Where Alyssa's middle is in each picture, as a fraction of its height (top = 0).
-BACKGROUND_FOCUS = {"galaxy.jpg": 0.31}
+PAGE_BACKGROUNDS = {"galaxy": "galaxy.jpg"}
+# For each picture: where the middle of Alyssa's scene is (fraction of the picture's height, top = 0),
+# and how tall the clear gap under "What we learned" must be to show all of it (same units).
+BACKGROUND_FIT = {"galaxy.jpg": (0.31, 0.42)}
 
 
 def build_object(o):
@@ -459,7 +459,7 @@ def build_object(o):
   {photo_block(o, n)}
   <div class="sides">{side(left, 'left')}{side(right, 'right')}</div>
   {learned}
-  {'<div class="bg-window" aria-hidden="true"></div>' if bg and i == 0 else ''}
+  {f'<div class="bg-window" style="--win: {BACKGROUND_FIT.get(bg, (0.5, 0.5))[1]}" aria-hidden="true"></div>' if bg and i == 0 else ''}
   {capture_block(n)}
 </section>""")
 
@@ -477,7 +477,7 @@ def build_object(o):
     # Square picture of Alyssa for this kind of object: covers the screen and drifts up slowly.
     # No extra space at the top (Henry); instead a clear gap between "What we learned" and the
     # capture card (.bg-window), timed so all of her shows in it as you scroll past.
-    focus = BACKGROUND_FOCUS.get(bg, 0.5)
+    focus = BACKGROUND_FIT.get(bg, (0.5, 0.5))[0]
     body += f"""
 <div class="astro-bg" aria-hidden="true"><img class="cover" data-slow="1" data-focus="{focus}" src="/backgrounds/{bg}" alt=""></div>
 <script src="/astronaut.js?v={asset_version('astronaut.js')}"></script>"""
