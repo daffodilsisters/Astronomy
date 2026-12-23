@@ -1,5 +1,5 @@
 ---
-background: open-balloons.jpg
+background: clusters-lantern.jpg
 name: The Double Cluster (NGC 869 and NGC 884)
 kind: Star cluster
 type: open-cluster
