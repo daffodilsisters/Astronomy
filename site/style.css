@@ -371,3 +371,18 @@ body.bg-page .kind, body.bg-page .object h1, body.bg-page .date, body.bg-page .b
 /* The clear gap where all of Alyssa shows (Henry, 2026-12-23): a bit taller than she is in the picture */
 .bg-window { height: min(calc(var(--win, 0.42) * max(100vw, 120vh)), 94vh); }
 body.bg-page .bg-window + .capture { margin-top: 0; }
+
+/* Tap a photo or drawing on its page: it fills the screen (site/viewer.js) */
+.can-open { cursor: zoom-in; }
+.can-open:focus-visible, .viewer button:focus-visible { outline: 3px solid #fff0b3; outline-offset: 3px; }
+.viewer { position: fixed; inset: 0; z-index: 1000; background: #000; touch-action: none; }
+.viewer[hidden], .viewer button[hidden] { display: none; }
+.viewer img, .viewer canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; border-radius: 0; }
+.viewer img { object-fit: contain; }
+.viewer canvas { opacity: 0; transition: opacity 0.2s; }
+.viewer canvas.on { opacity: 1; }
+.viewer.calm canvas { transition-duration: 0.9s; }
+.viewer button { position: absolute; font: 600 1.1rem var(--serif); color: #fff; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 99px; cursor: pointer; transition: opacity 0.4s; }
+.viewer-x { top: max(14px, env(safe-area-inset-top)); right: 14px; width: 48px; height: 48px; padding: 0; }
+.viewer-go { bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); height: 52px; padding: 0 28px; white-space: nowrap; }
+.viewer-go.off { opacity: 0; pointer-events: none; }

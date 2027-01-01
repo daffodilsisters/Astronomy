@@ -5,6 +5,7 @@ kind: Galaxy
 type: spiral-galaxy
 ra: 14.053
 dec: 54.35
+flight: true   # Travel button: pictures in docs/m101-pinwheel-galaxy/flight/, made by tools/split_stars.py
 nights:
   - date: 2026-12-12
     photo: 2026-12-12.jpg
