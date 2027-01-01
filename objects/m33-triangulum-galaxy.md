@@ -5,6 +5,7 @@ kind: Galaxy
 type: spiral-galaxy
 ra: 1.564
 dec: 30.66
+flight: true   # Travel button: pictures in docs/m33-triangulum-galaxy/flight/, made by tools/split_stars.py
 nights:
   - date: 2026-12-12
     # INTERNAL NOTE (Henry 2026-12-13): this photo is the Seestar's own stacked JPEG

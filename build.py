@@ -430,7 +430,11 @@ def build_universe(objs):
 
 def photo_block(o, n):
     if n.get("photo"):
-        return f'<figure><img src="{media(o, n["photo"])}" alt="{html.escape(o["name"])}"></figure>'
+        fly = ""
+        if o.get("flight") and n is o["nights"][0]:       # rocket-ship flight into this photo (site/viewer.js, tools/split_stars.py)
+            d = f"/{o['slug']}/flight/"
+            fly = f' data-flight="{d}"' + (f' data-full="{d}photo.jpg"' if (OUT / o["slug"] / "flight" / "photo.jpg").exists() else "")
+        return f'<figure><img src="{media(o, n["photo"])}" alt="{html.escape(o["name"])}"{fly}></figure>'
     loc = n.get("location") or n.get("sky")
     where = f'<span>{html.escape(loc)}</span>' if loc else ""
     return f'<div class="pending"><span class="flower">{DAFFODIL}</span><strong>Photo pending</strong>{where}</div>'
@@ -522,14 +526,15 @@ def build_object(o):
 </section>""")
 
     body = f"""
-<article class="object">
+<article class="object"{f' data-flight-js="/flight.js?v={asset_version("flight.js")}"' if o.get("flight") else ""}>
   <p class="kind">{html.escape(o.get('kind', ''))}</p>
   <h1>{html.escape(o['name'])}{'<span class="star-mark">*</span>' if o.get('title_note') else ''}</h1>
   {f'<p class="title-note">*{html.escape(o["title_note"])}</p>' if o.get('title_note') else ''}
   <div class="intro-text">{o['intro_html']}</div>
   {''.join(nights)}
   <p class="back"><a href="/">← Back to the sky</a></p>
-</article>"""
+</article>
+<script src="/viewer.js?v={asset_version('viewer.js')}"></script>"""
     return bg_page(f"{o['name']} · Daffodil Sisters", body, bg)
 
 
